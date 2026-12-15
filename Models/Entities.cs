@@ -39,6 +39,8 @@ public class Order : Entity
     public int MemberId { get; set; }
     [BindNever] public Member? Member { get; set; }
     [Required, StringLength(60)] public string Customer { get; set; } = "";
+    [Required] public string Pickup { get; set; } = "Вайс-Сити";
+    public static readonly string[] Points = ["Вайс-Сити", "Леонида-Кис", "Порт-Геллхорн"];
     [BindNever] public DateTime Created { get; set; } = DateTime.UtcNow;
     [Required] public string Status { get; set; } = "Новый";
     [BindNever] public List<OrderLine> Lines { get; set; } = [];

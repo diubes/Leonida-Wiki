@@ -7,4 +7,18 @@
 <a href="/wiki?saved=true" class="btn">Закладки</a>
 <form method="post" asp-action="Logout"><button class="btn">Выйти</button></form>
 </div>
+<h2 class="checkout">Мои заказы</h2>
+@{var orders = (List<Order>)ViewBag.Orders;}
+@if(orders.Count==0){<p>Здесь появятся заказы из <a href="/shop" class="link">магазина</a>.</p>}
+@foreach(var order in orders){
+<details class="panel">
+<summary>№@order.Id · @order.Created.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @order.Status · @Basket.Money(order.Total)</summary>
+<div class="record">Получатель — @order.Customer · @order.Pickup</div>
+@foreach(var line in order.Lines){
+<div class="row record"><span>@line.Product!.Name × @line.Quantity</span><strong>@Basket.Money(line.Subtotal)</strong></div>
+}
+<a class="link checkout" href="/orders/@order.Id">Открыть заказ →</a>
+</details>
+}
 </div>
+

@@ -1,0 +1,22 @@
+@model Order
+@{bool confirmed = TempData["Confirmed"] is int orderId && orderId == Model.Id;}
+<div class="wrap page narrow">
+<div class="eyebrow">@(confirmed ? "Заказ оформлен" : "Мои заказы")</div>
+<h1>Заказ №@Model.Id</h1>
+<div class="panel receipt">
+<div class="row"><strong class="status-text">@Model.Status</strong><span>@Model.Created.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span></div>
+<p>@Model.Customer · Самовывоз · @Model.Pickup</p>
+@foreach(var line in Model.Lines){
+<div class="row record">
+<a href="/shop/@line.ProductId" class="actions"><img class="thumb" src="/img/@(line.Product!.Image).jpg" alt=""><span>@line.Product.Name × @line.Quantity</span></a>
+<strong>@Basket.Money(line.Subtotal)</strong>
+</div>
+}
+<div class="row checkout"><h3>Итого</h3><h3>@Basket.Money(Model.Total)</h3></div>
+<p>Учебный заказ. Деньги не списываются, выдача товара не производится.</p>
+<div class="actions">
+<a href="/profile" class="btn main">Мои заказы</a><a href="/shop" class="btn">В магазин</a>
+@if(Model.Status == "Новый"){
+<form method="post" asp-action="Cancel" asp-route-id="@Model.Id" data-confirm="Отменить заказ №@Model.Id?"><button class="btn danger">Отменить заказ</button></form>
+}
+</div></div></div>

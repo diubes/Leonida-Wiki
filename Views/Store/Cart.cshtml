@@ -1,0 +1,30 @@
+@model List<OrderLine>
+@{var total = Model.Sum(x => x.Subtotal);}
+<div class="wrap page narrow">
+<div class="eyebrow">Магазин</div><h1>Корзина</h1>
+@if(Model.Count==0){
+<div class="empty"><h3>В корзине пока пусто</h3><a class="link" href="/shop">Выбрать сувениры →</a></div>
+}else{
+@foreach(var line in Model){
+<div class="row record">
+<a href="/shop/@line.ProductId" class="actions"><img class="thumb" src="/img/@(line.Product!.Image).jpg" alt="">
+<span>@line.Product.Name<br>@Basket.Money(line.UnitPrice) × @line.Quantity</span></a>
+<form class="actions quantity" method="post" asp-action="Set" asp-route-id="@line.ProductId">
+<button class="btn" aria-label="Уменьшить" name="quantity" value="@(line.Quantity-1)">−</button>
+<strong>@line.Quantity</strong>
+<button class="btn" aria-label="Увеличить" name="quantity" value="@(line.Quantity+1)" disabled="@(line.Quantity==99)">+</button>
+<button class="btn danger" name="quantity" value="0">Удалить</button>
+</form>
+<strong>@Basket.Money(line.Subtotal)</strong>
+</div>
+}
+<div class="row checkout"><h3>Итого</h3><h3>@Basket.Money(total)</h3></div>
+<p>На следующем шаге укажи получателя и выбери пункт выдачи. Это учебный заказ без оплаты и доставки.</p>
+<div class="actions">
+@if(User.Identity!.IsAuthenticated){
+<a class="btn main" href="/checkout">Оформить заказ <svg><use href="#arrow"/></svg></a>
+}else{ <a class="btn main" href="/login?returnUrl=/checkout">Войти для оформления</a> }
+<a class="btn" href="/shop">Продолжить покупки</a>
+</div>
+}
+</div>

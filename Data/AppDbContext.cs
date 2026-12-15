@@ -25,7 +25,16 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         bool created = Database.EnsureCreated();
         // Частичный уникальный индекс ограничивает число администраторов даже в старой базе.
         Database.ExecuteSqlRaw("CREATE UNIQUE INDEX IF NOT EXISTS IX_SingleOwner ON Members(IsAdmin) WHERE IsAdmin = 1");
-        if (!created) return;
+        if (!created)
+        {
+            // До появления страницы оформления в заказах не было пункта выдачи.
+            using var upgrade = Database.BeginTransaction();
+            var columns = Database.SqlQueryRaw<string>("SELECT name AS Value FROM pragma_table_info('Orders')").ToList();
+            if (!columns.Contains("Pickup"))
+                Database.ExecuteSqlRaw("ALTER TABLE Orders ADD COLUMN Pickup TEXT NOT NULL DEFAULT 'Вайс-Сити'");
+            upgrade.Commit();
+            return;
+        }
         Articles.AddRange(Guide.Articles());
         Products.AddRange(
             new Product { Name = "Футболка Vice City", Category = "Одежда", Price = 1890, Image = "shirt", Description = "Чёрная футболка с градиентной надписью Vice City в розовых и синих тонах." },

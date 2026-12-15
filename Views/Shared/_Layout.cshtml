@@ -26,17 +26,26 @@
 <nav>
 <a class="@Active("/")" href="/">Главная</a>
 <a class="@Active("/wiki")" href="/wiki">Энциклопедия</a>
+<a class="@Active("/shop")" href="/shop">Магазин</a>
 </nav>
 <div class="tools">
 <a class="icon" title="Поиск" aria-label="Поиск" href="/wiki#searchbox"><svg><use href="#search"/></svg></a>
 <a class="icon" title="Закладки" aria-label="Закладки" href="/wiki?saved=true"><svg><use href="#bookmark"/></svg></a>
+@{var count = Basket.Read(Context.Session).Values.Sum();}
+<a class="icon" title="Корзина" aria-label="Корзина" href="/cart"><svg><use href="#bag"/></svg>@if(count>0){<b class="badge">@count</b>}</a>
 @if(User.IsInRole("Admin")){<a class="icon" title="Админ-панель" aria-label="Админ-панель" href="/manage/articles"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6zM8 12l3 3 5-6"/></svg></a>}
 <a class="btn login" href="@(User.Identity!.IsAuthenticated ? "/profile" : "/login")"><svg><use href="#user"/></svg><span>@(User.Identity.IsAuthenticated ? "Профиль" : "Войти")</span></a>
 </div></div></header>
 <main>
 @if(TempData["Message"] is string message){<div class="wrap notice" role="status">@message</div>}
+@if(TempData["Added"] is string item && path != "/cart"){
+<aside class="basket-alert" role="status"><div><small>Добавлено в корзину</small><strong>@item</strong></div>
+<a class="btn main" href="/cart">Перейти в корзину (@count)</a>
+<button class="icon" aria-label="Закрыть уведомление" data-close-alert>×</button></aside>
+}
 @RenderBody()
 </main>
 <footer><div class="wrap row"><span>LEONIDA WIKI · Неофициальный учебный проект по GTA VI</span>
 <a href="https://www.rockstargames.com/VI/" target="_blank" rel="noopener">Rockstar Games ↗</a></div></footer>
 </body></html>
+

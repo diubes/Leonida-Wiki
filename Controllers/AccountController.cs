@@ -79,6 +79,7 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
     [Authorize, HttpPost("/logout")]
     public async Task<IActionResult> Logout()
     {
+        HttpContext.Session.Clear();
         await HttpContext.SignOutAsync();
         return Redirect("/");
     }
@@ -88,6 +89,8 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
     {
         ViewBag.Title = "Мой профиль";
         var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        ViewBag.Orders = db.Orders.Include(o => o.Lines).ThenInclude(l => l.Product)
+            .Where(o => o.MemberId == id).OrderByDescending(o => o.Id).ToList();
         return View(db.Members.Find(id));
     }
 
