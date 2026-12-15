@@ -1,0 +1,16 @@
+@model List<Article>
+@{ ViewBag.Featured = Model.Count; }
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Энциклопедия игры</div>
+<h1>GRAND THEFT<br>AUTO <em>VI</em></h1>
+<p>Персонажи, локации и транспорт Леониды.<br>Исследуй мир GTA VI без сюжетных спойлеров.</p>
+<div class="actions">
+<a class="btn main" href="/wiki">Открыть вики <svg><use href="#arrow"/></svg></a>
+<a class="btn glass" href="/random"><svg><use href="#shuffle"/></svg> Случайная статья</a>
+</div>
+</div></section>
+<div class="wrap shelf">
+<div class="row heading"><h2>В центре внимания</h2><a class="link" href="/wiki">Все статьи (@ViewBag.Count) <svg><use href="#arrow"/></svg></a></div>
+<partial name="_Cards" model="Model"/>
+</div>
+
