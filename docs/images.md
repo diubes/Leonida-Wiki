@@ -23,3 +23,16 @@
 | poster.jpg | [Rockstar Store](https://store.rockstargames.com/grand-theft-auto-vi-collection) | [Файл](https://images.ctfassets.net/h1rqp7q66d54/xlaBFIm9tmMsj2O4fP1J6/9053ea3034165e8f123475806e7f016f/RockstarStore_Map_01.jpg?w=900&fm=jpg&q=89) |
 | mug.jpg | [Rockstar Store](https://store.rockstargames.com/grand-theft-auto-vi-collection) | [Файл](https://images.ctfassets.net/h1rqp7q66d54/6Vlx0BorKJexVmQSfPo42i/903dc6da0e11c942d4c6305ca0cb2b31/RockstarStore_Mug_01.jpg?w=900&fm=jpg&q=89) |
 | pins.jpg | [Rockstar Store](https://store.rockstargames.com/grand-theft-auto-vi-collection) | [Файл](https://images.ctfassets.net/h1rqp7q66d54/6ryyF8wZRYVCr75cVrDO3L/c3ec29a03d0e2d59616eb5bd3a1c7ebb/RockstarStore_Pins_01.jpg?w=900&fm=jpg&q=89) |
+| ambrosia-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Ambrosia_01.0rqphs0gazkm..jpg) |
+| boat-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_SQUALO_04.00vlesedwtiuy.jpg) |
+| cal-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Cal_Hampton_02.05r2t_mck65fe.jpg) |
+| car-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/ULTIMATE_EDITION_GROTTI_CHEETAH_02.0rkrlsu_dg~ww.jpg) |
+| dre-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/DreQuan_Priest_01.0_0~wi-ipdj35.jpg) |
+| grass-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Grassrivers_02.0teqs5xe2pem1.jpg) |
+| jason-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Jason_Duval_04.16d-z2wa2s~bk.jpg) |
+| kalaga-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Mount_Kalaga_National_Park_05.0_~vto-o2zxok.jpg) |
+| keys-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Leonida_Keys_05.0yerhvjhto-h..jpg) |
+| lucia-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Lucia_Caminos_02.16n.5umvlu_48.jpg) |
+| port-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Port_Gellhorn_04.0hd-7kzfi51q..jpg) |
+| skyline-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Vice_City_08.0bbg_xp4hqdvz.jpg) |
+| vice-wide.jpg | [Rockstar Games](https://www.rockstargames.com/VI/only-in-leonida/ambrosia) | [Файл](https://www.rockstargames.com/VI/_next/static/media/Vice_City_02.0c5.7qx17u9kl.jpg) |

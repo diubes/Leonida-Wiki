@@ -1,0 +1,31 @@
+@model Atlas
+<div class="wrap page">
+<div class="eyebrow">Путеводитель</div>
+<div class="row atlas-top"><h1>Атлас Леониды</h1>
+<div class="travel"><span id="visited-total" aria-live="polite">Изучено локаций</span><progress id="travel-bar" max="@Model.Pins.Count" value="0"></progress></div></div>
+@if(Model.Selected is Pin current){
+<div class="atlas">
+<div class="map">
+@for(var i=0;i<Model.Pins.Count;i++){
+    var pin = Model.Pins[i];
+    <a data-place="@pin.Article.Image" class="pin @(current==pin ? "chosen" : "")" asp-route="Atlas" asp-route-place="@pin.Article.Image"
+       style="left:@(pin.X)%;top:@(pin.Y)%" aria-label="@pin.Article.Title" title="@pin.Article.Title">@(i+1)</a>
+}
+</div>
+<div class="card">
+<div class="photo"><img alt="" src="/img/@(current.Article.Image).jpg"></div>
+<div class="caption">
+<small>@current.Article.Original</small><h2>@current.Article.Title</h2>
+<p>@current.Article.Intro</p>
+<div class="actions"><button type="button" class="btn" data-visit="@current.Article.Image">Отметить как изученное</button>
+<a class="link" asp-controller="Home" asp-action="Read" asp-route-id="@current.Article.Id">Читать статью <svg><use href="#arrow"/></svg></a></div>
+</div></div></div>
+<div class="actions maplist">
+@for(var i=0;i<Model.Pins.Count;i++){
+    var pin = Model.Pins[i];
+    <a class="btn @(current==pin ? "main" : "")" asp-route="Atlas" asp-route-place="@pin.Article.Image">@(i+1) · @pin.Article.Title</a>
+}
+</div>
+<p>Выбери точку и отметь изученную локацию. Прогресс хранится в этом браузере. Схема условная.</p>
+}else{<p>Пока нет локаций для показа.</p>}
+</div>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#99f9f8" opacity=".18"/></pattern>
+ <pattern id="city" width="19" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><path d="M19 0H0V13" fill="none" stroke="#ef9fc5" opacity=".5" stroke-width="2"/></pattern>
+ <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#256363"/><stop offset="1" stop-color="#343654"/></linearGradient>
+ <path id="coast" d="M170 58l30 9 44-32 64 7 28-14 40 23 72 9 17 20 52 13 40 50-10 26 23 21 8 38 31 43-6 28 24 11 4 21-9 10 14 67-22 8-7 32-37 23-26-4 7-25-20-9-24 34-48-12-18 25-42-10-19 20-30-29-39 4 6-27-33-10-2-31-30-22 13-38-25-2-58-47-21-3-7-40 24-37-15-26 13-15-37-14-26-38 15-17-44-31z"/>
+</defs>
+<rect width="800" height="600" fill="#172337"/><rect width="800" height="600" fill="url(#grid)"/>
+<g fill="none" stroke="#6ad9d0"><use href="#coast" stroke-width="25" opacity=".07"/><use href="#coast" stroke-width="11" opacity=".15"/><use href="#coast" stroke-width="2" fill="url(#land)"/></g>
+<path d="M557 288l47 48 10 71-32 23-61-32 9-45zM230 240l54 17 35 50-43 7-51-48zM410 198l59-23 32 70-52 46-45-28z" fill="url(#city)"/>
+<path d="M365 220l-16 20 19 17-11 38 24 15 21-30 6-47-18-27z" fill="#19273b" stroke="#58bdbb"/>
+<g fill="#367076" stroke="#6ad9d0"><path d="M560 480l-46 26-21 2 10-15 47-23zM480 517l-44 17-6-12 40-12zM412 535l-47 15-16-11 57-13zM335 550l-48 14-13-8 39-12zM650 337l15 75-14-4-10-57z"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#78b8b2" stroke-width="3" opacity=".7" d="M233 239l68-42 32-46 81-3 43 84 78-14 42 79-47 37-127-10-68-46-34-81M342 340l61-16 22-48 32-44 67 72 6 30 55 74-70 39-56-48-62 23-55-82M240 132l69-33 86-9 67 40 73 88"/>
+<path stroke="#fbd397" stroke-width="4" stroke-dasharray="7 8" d="M320 96l-28 84-68 102 90 12 28 46 58 62 70-50 122 26-22-81-114-63-45-68-91-70M592 378l-18 70-55 45-135 41-96 23"/>
+<path stroke="#88e8db" opacity=".65" stroke-width="3" d="M258 120l20-26 12 16 24-41 42 53m-23-30 19-17 37 44M64 85l10-41 10 41-10-7z"/>
+</g>
+<g fill="#a2c6d1" font-family="sans-serif" letter-spacing="4" font-size="13"><text x="68" y="33">N</text><text x="42" y="412">GULF</text><text x="628" y="183">ATLANTIC</text><text x="628" y="558">LEONIDA</text></g></svg>

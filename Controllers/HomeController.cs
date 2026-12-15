@@ -8,6 +8,18 @@ public class HomeController(AppDbContext db) : Controller
 {
     private IEnumerable<Article> Articles => db.Articles.OrderBy(a => a.Id);
 
+    public IActionResult Legacy() => RedirectToAction(nameof(Index));
+
+    [Route("/status/{code:int}")]
+    [IgnoreAntiforgeryToken]
+    public IActionResult Status(int code)
+    {
+        code = code is 400 or 404 or 405 or 500 ? code : 404;
+        Response.StatusCode = code;
+        ViewBag.Title = code == 404 ? "Страница не найдена" : "Не удалось выполнить запрос";
+        return View(code);
+    }
+
     [HttpGet("/")]
     public IActionResult Index()
     {
@@ -38,6 +50,15 @@ public class HomeController(AppDbContext db) : Controller
         ViewBag.Title = item.Title;
         ViewBag.Related = Articles.Where(a => a.Id != id).OrderByDescending(a => a.Category == item.Category).Take(4).ToList();
         return View(item);
+    }
+
+    [HttpGet("/gallery")]
+    public IActionResult Gallery(string? category)
+    {
+        ViewBag.Title = "Галерея";
+        ViewBag.Category = category;
+        return View(Articles.Where(a => category == null || a.Category == category)
+            .DistinctBy(a => a.Image).ToList());
     }
 
     [HttpGet("/random")]
