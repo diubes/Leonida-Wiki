@@ -1,0 +1,8 @@
+@model Order
+<label>Аккаунт<select asp-for="MemberId" required>
+@foreach(var user in (List<Member>)ViewBag.Users){<option value="@user.Id">@user.Email</option>}
+</select></label>
+<label>Получатель<input asp-for="Customer" required maxlength="60"></label>
+<label>Пункт выдачи<select asp-for="Pickup">@foreach(var point in Order.Points){<option>@point</option>}</select></label>
+<label>Статус<select asp-for="Status">@foreach(var c in Order.States){<option>@c</option>}</select></label>
+<p>Состав заказа и цены редактируются в разделе <a class="link" href="/manage/lines">«Позиции заказов»</a>.</p>

@@ -1,0 +1,6 @@
+@model Product
+<label>Название<input asp-for="Name" required maxlength="70"></label>
+<label>Описание<textarea asp-for="Description" required rows="4" maxlength="500"></textarea></label>
+<label>Категория<select asp-for="Category">@foreach(var c in Product.Categories){<option>@c</option>}</select></label>
+<label>Фото<select asp-for="Image">@foreach(var pair in Product.Pictures){<option value="@pair.Key">@pair.Value</option>}</select></label>
+<label>Цена в рублях<input asp-for="Price" min="1" max="1000000" required></label>

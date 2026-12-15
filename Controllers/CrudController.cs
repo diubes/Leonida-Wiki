@@ -5,9 +5,8 @@ using WebApplication2.Models;
 
 namespace WebApplication2.Controllers;
 
-[Microsoft.AspNetCore.Authorization.Authorize(Roles = "Admin")]
 [Route("manage/[controller]")]
-public abstract class CrudController<T>(AppDbContext db, string title) : Controller where T : Entity, new()
+public abstract class CrudController<T>(AppDbContext db, string title) : AdminControllerBase where T : Entity, new()
 {
     protected AppDbContext Db => db;
     protected virtual IQueryable<T> Rows => db.Set<T>();
