@@ -4,9 +4,9 @@ using WebApplication2.Models;
 
 namespace WebApplication2.Controllers;
 
-public class HomeController : Controller
+public class HomeController(AppDbContext db) : Controller
 {
-    private IEnumerable<Article> Articles => Guide.Articles();
+    private IEnumerable<Article> Articles => db.Articles.OrderBy(a => a.Id);
 
     [HttpGet("/")]
     public IActionResult Index()
@@ -33,7 +33,7 @@ public class HomeController : Controller
     [HttpGet("/wiki/{id:int:min(1)}")]
     public IActionResult Read(int id)
     {
-        var item = Articles.FirstOrDefault(a => a.Id == id);
+        var item = db.Articles.Find(id);
         if (item == null) return NotFound();
         ViewBag.Title = item.Title;
         ViewBag.Related = Articles.Where(a => a.Id != id).OrderByDescending(a => a.Category == item.Category).Take(4).ToList();

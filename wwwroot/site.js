@@ -24,3 +24,6 @@ buttons.forEach(b => b.addEventListener('click', () => {
 }));
 renderSaved();
 if (location.hash === '#searchbox') document.getElementById('searchbox')?.focus();
+document.querySelectorAll('[data-confirm]').forEach(form => form.addEventListener('submit', e => {
+  if (!confirm(form.dataset.confirm)) e.preventDefault();
+}));

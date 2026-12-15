@@ -2,9 +2,8 @@ using System.ComponentModel.DataAnnotations;
 
 namespace WebApplication2.Models;
 
-public class Article
+public class Article : Entity
 {
-    public int Id { get; set; }
     [Required, StringLength(70)] public string Title { get; set; } = "";
     [Required, StringLength(70)] public string Original { get; set; } = "";
     [Required] public string Category { get; set; } = "";
