@@ -13,7 +13,7 @@ public class Member : Entity
 {
     [Required, StringLength(40)] public string Name { get; set; } = "";
     [Required, EmailAddress, StringLength(120)] public string Email { get; set; } = "";
-    public bool IsAdmin { get; set; }
+    [BindNever] public bool IsAdmin { get; private set; }
     [BindNever] public string PasswordHash { get; set; } = "";
     [BindNever] public string Stamp { get; set; } = Guid.NewGuid().ToString();
     [NotMapped, StringLength(100, MinimumLength = 8)] public string? NewPassword { get; set; }
@@ -26,6 +26,11 @@ public class Product : Entity
     [Required] public string Image { get; set; } = "";
     [Required] public string Category { get; set; } = "";
     [Range(1, 1000000)] public int Price { get; set; }
+    public static readonly Dictionary<string,string> Pictures = new()
+    {
+        ["shirt"] = "Футболка", ["cap"] = "Кепка", ["tote"] = "Шопер",
+        ["poster"] = "Постер", ["mug"] = "Кружка", ["pins"] = "Значки"
+    };
     public static readonly string[] Categories = ["Одежда", "Аксессуары", "Для дома"];
 }
 
