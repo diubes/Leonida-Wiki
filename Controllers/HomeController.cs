@@ -84,8 +84,8 @@ public class HomeController(AppDbContext db) : Controller
         if (!string.IsNullOrWhiteSpace(q))
         {
             // SQLite различает регистр кириллицы. Сравниваем текст выбранного раздела в C#.
-            var words = Normalize(q).Split([' ', '-', '–', '—', '\t'], StringSplitOptions.RemoveEmptyEntries)
-                .Distinct().ToArray();
+            var words = Regex.Split(Normalize(q), @"[\s\p{Pd}«»„“”""]+")
+                .Where(word => word.Length > 0).Distinct().ToArray();
 
             int Matches(string text) => words.Count(Normalize(text).Contains);
             list = list.Where(a => words.Length > 0 &&

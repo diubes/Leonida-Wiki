@@ -4,6 +4,9 @@ obj/
 .idea/
 *.user
 *.db*
+!SQL/catalog.db
+*.lwb
+*.db.*.tmp
 *.sqlite*
 App_Data/
 *.log

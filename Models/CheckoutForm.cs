@@ -9,5 +9,6 @@ public class CheckoutForm
     public string Customer { get; set; } = "";
     public string Pickup { get; set; } = Order.Points[0];
     public long Total { get; set; }
+    public string Snapshot { get; set; } = "";
     [BindNever] public List<OrderLine> Lines { get; set; } = [];
 }

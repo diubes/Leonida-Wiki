@@ -2,7 +2,7 @@
 
 Учебный проект на ASP.NET Core MVC и Razor (.NET 10). В энциклопедии 12 статей, атлас, галерея и закладки. В магазине можно оформить учебный заказ, проверить статус и распечатать чек. Оплата и доставка не выполняются.
 
-**[Скачать все шесть работ с отчётами](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/Leonida-01-06.zip)** · [Только итоговый сайт для Windows x64](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-06.zip)
+**[Скачать все шесть работ с отчётами](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/Leonida-01-06.zip)** · [Только итоговый сайт для Windows x64](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-06.zip)
 
 ## Запуск
 
@@ -18,12 +18,12 @@
 
 | Скачать | Задание | Что проверить | Исходники | Отчёт |
 |---|---|---|---|---|
-| [ПР 1](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-01.zip) | [Razor и ViewBag](docs/01-razor.md) | Общий шаблон и количество статей на главной | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-01) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-01/PR-01.docx) |
-| [ПР 2](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-02.zip) | [SQLite и CRUD](docs/02-data.md) | Изменение статьи, связи и выгрузка моделей в SQL/Scaffold | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-02) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-02/PR-02.docx) |
-| [ПР 3](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-03.zip) | [Регистрация и вход](docs/03-account.md) | Cookie сеанса и вход на 14 дней | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-03) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-03/PR-03.docx) |
-| [ПР 4](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-04.zip) | [Магазин и корзина](docs/04-store.md) | Фильтр, сортировка, оформление заказа | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-04) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-04/PR-04.docx) |
-| [ПР 5](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-05.zip) | [Защита панели](docs/05-admin.md) | Ограничение доступа и CRUD пяти таблиц | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-05) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-05/PR-05.docx) |
-| [ПР 6](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-06.zip) | [Маршрутизация](docs/06-routes.md) | Все задания, адреса статей и товаров, обработка 404 | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-06) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-06/PR-06.docx) |
+| [ПР 1](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-01.zip) | [Razor и ViewBag](docs/01-razor.md) | Общий шаблон и количество статей на главной | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-01) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-01/PR-01.docx) |
+| [ПР 2](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-02.zip) | [SQLite и CRUD](docs/02-data.md) | Изменение статьи, связи и выгрузка моделей в SQL/Scaffold | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-02) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-02/PR-02.docx) |
+| [ПР 3](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-03.zip) | [Регистрация и вход](docs/03-account.md) | Cookie сеанса и вход на 14 дней | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-03) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-03/PR-03.docx) |
+| [ПР 4](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-04.zip) | [Магазин и корзина](docs/04-store.md) | Фильтр, сортировка, оформление заказа | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-04) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-04/PR-04.docx) |
+| [ПР 5](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-05.zip) | [Защита панели](docs/05-admin.md) | Ограничение доступа и CRUD пяти таблиц | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-05) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-05/PR-05.docx) |
+| [ПР 6](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-06.zip) | [Маршрутизация](docs/06-routes.md) | Все задания, адреса статей и товаров, обработка 404 | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-06) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-06/PR-06.docx) |
 
 Папки в релизе содержат последовательные версии. В ветке main и в инструкциях по ссылкам разобран итоговый сайт. В нём появилась шестая таблица ProductCategories. Если убрать привязку товара к разделу, сам товар остаётся в каталоге.
 
@@ -43,9 +43,15 @@ dotnet run --project WebApplication2.csproj
 
 Обычная регистрация создаёт покупателя. Владелец открывает панель из профиля. У гостя /manage запрашивает вход, у покупателя возвращает 403. В открытом архиве нет учётных записей и личной базы.
 
-В работах 5 и 6 файл Show-Admin.cmd позволяет владельцу провести показ на другом компьютере по коду приглашения. Программа создаёт отдельную базу SQLite в оперативной памяти и выводит временные данные входа в консоли. После остановки сервера они исчезают. Этот режим не меняет обычную базу и не предоставляет прав в ней.
+В работах 2, 5 и 6 файл Show-Admin.cmd позволяет владельцу провести показ на другом компьютере по коду приглашения. Программа создаёт отдельную базу SQLite в оперативной памяти и выводит временные данные входа в консоли. После остановки сервера они исчезают. Этот режим не меняет обычную базу и не предоставляет прав в ней.
 
-Проект предназначен для локального запуска. В ранних работах защита ещё не реализована.
+### Постоянный вход на другом компьютере
+
+В работах 5 и 6 запустите Start-Leonida.cmd, зарегистрируйтесь и откройте «Профиль» → «Получить права администратора». Укажите пароль своей учётной записи и отдельный мастер-пароль владельца. Эта возможность доступна только при отсутствии администратора в локальной базе. Для повторного входа достаточно почты и пароля. Форма регистрации всегда создаёт покупателя.
+
+Для первоначальной настройки через консоль есть Setup-Owner.cmd. Код переноса отличается от мастер-пароля сайта и кода временного показа. Существующую базу файлы переноса не заменяют. Не публикуйте личную папку App_Data и не передавайте пароли.
+
+Сайт рассчитан на локальную работу. Базы на разных компьютерах независимы. В PR-06 в SQL/catalog.db находится чистая копия SQLite с каталогом без покупателей и заказов. При первом запуске она копируется в App_Data. Для показа CRUD во второй работе используйте Show-Admin.cmd, затем откройте /manage/articles.
 
 ## Что посмотреть
 
