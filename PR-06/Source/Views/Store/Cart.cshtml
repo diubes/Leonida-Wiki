@@ -32,6 +32,7 @@
                         <strong>@Basket.Money(line.Subtotal)</strong>
                         <form class="quantity" method="post" asp-action="Set" asp-route-id="@line.ProductId"
                               aria-label="Количество — @product.Name">
+                            <input type="hidden" name="revision" value="@Basket.Revision(Context.Session)">
                             <button class="btn" aria-label="Уменьшить" name="quantity" value="@(line.Quantity - 1)">−</button>
                             <b>@line.Quantity</b>
                             <button class="btn" aria-label="Увеличить" name="quantity" value="@(line.Quantity + 1)" disabled="@(line.Quantity == 99)">+</button>

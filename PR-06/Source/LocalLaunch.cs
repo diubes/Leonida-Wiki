@@ -46,7 +46,8 @@ internal static class LocalLaunch
             // В общей папке «6» готовое приложение и исходники используют одну базу.
             var local = Path.Combine(parent.FullName, "App_Data");
             var installed = Path.GetFullPath(Path.Combine(parent.FullName, "..", "Leonida-Windows", "App_Data"));
-            if (!File.Exists(Path.Combine(local, "leonida.db")) && File.Exists(Path.Combine(installed, "leonida.db")))
+            if (!File.Exists(Path.Combine(local, "leonida.db")) && !File.Exists(Path.Combine(local, "owner.lwb"))
+                && File.Exists(Path.Combine(installed, "leonida.db")))
                 return installed;
             return local;
         }

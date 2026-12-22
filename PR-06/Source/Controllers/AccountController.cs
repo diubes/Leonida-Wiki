@@ -7,9 +7,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Data;
 using WebApplication2.Models;
+using WebApplication2.Security;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebApplication2.Controllers;
 
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) : Controller
 {
     [HttpGet("/login")]
@@ -57,7 +60,7 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
         if (user == null || hasher.VerifyHashedPassword(user, user.PasswordHash, input.Password)
             == PasswordVerificationResult.Failed)
         {
-            ModelState.AddModelError("", "Проверьте почту и пароль.");
+            ModelState.AddModelError("", "Проверьте почту и пароль. Аккаунт должен существовать в этой копии сайта.");
             return Form(input, false);
         }
         return await Enter(user, input);
@@ -88,10 +91,50 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
     public IActionResult Profile()
     {
         ViewBag.Title = "Мой профиль";
+        ViewBag.CanClaim = OwnerAccess.Available(HttpContext, db);
         var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         ViewBag.Orders = db.Orders.Include(o => o.Lines).ThenInclude(l => l.Product)
             .Where(o => o.MemberId == id).OrderByDescending(o => o.Id).ToList();
         return View(db.Members.Find(id));
+    }
+
+    [Authorize, HttpGet("/profile/owner")]
+    public IActionResult Owner()
+    {
+        if (!OwnerAccess.Available(HttpContext, db)) return Forbid();
+        ViewBag.Title = "Настройка владельца";
+        return View();
+    }
+
+    [Authorize, HttpPost("/profile/owner"), EnableRateLimiting("owner")]
+    public async Task<IActionResult> Owner([FromForm] string? currentPassword, [FromForm] string? masterPassword)
+    {
+        if (!OwnerAccess.Available(HttpContext, db)) return Forbid();
+        var id = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var member = db.Members.Find(id);
+        if (member == null || member.Stamp != User.FindFirstValue("stamp")) return Forbid();
+        if (string.IsNullOrEmpty(currentPassword) || currentPassword.Length > 100 ||
+            hasher.VerifyHashedPassword(member, member.PasswordHash, currentPassword) == PasswordVerificationResult.Failed
+            || !OwnerAccess.Matches(masterPassword))
+        {
+            ViewBag.Title = "Настройка владельца";
+            ModelState.AddModelError("", "Проверьте пароль аккаунта и мастер-пароль. Права не изменены.");
+            return View();
+        }
+
+        // Из формы не принимаем идентификатор участника или роль. После проверки
+        // повторно сверяем состояние в транзакции и отзываем все старые cookie.
+        using (var tx = db.Database.BeginTransaction())
+        {
+            if (db.Members.Any(m => m.IsAdmin) ||
+                !db.Members.Any(m => m.Id == id && m.Stamp == member.Stamp)) return Forbid();
+            db.Entry(member).Property(m => m.IsAdmin).CurrentValue = true;
+            member.Stamp = Guid.NewGuid().ToString();
+            db.SaveChanges();
+            tx.Commit();
+        }
+        TempData["Message"] = "Права администратора получены. Панель доступна в профиле.";
+        return await Enter(member, new AccountForm());
     }
 
     [HttpGet("/denied")]

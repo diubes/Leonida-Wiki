@@ -3,7 +3,8 @@
 <div class="eyebrow">@(Model.IsAdmin ? "Администратор" : "Покупатель")</div>
 <h1>@Model.Name</h1><p>@Model.Email</p>
 <div class="actions">
-@if(Model.IsAdmin){<a class="btn main" href="/manage">Админ-панель</a>}
+@if(Model.IsAdmin){<a class="btn main" href="/manage">Админ-панель</a><a class="link" href="/manage/members/@Model.Id">Изменить пароль</a>}
+@if(ViewBag.CanClaim == true){<a class="btn" href="/profile/owner">Получить права администратора</a>}
 <a href="/wiki?saved=true" class="btn">Закладки</a>
 <form method="post" asp-action="Logout"><button class="btn">Выйти</button></form>
 </div>

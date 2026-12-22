@@ -16,7 +16,7 @@ internal static class DemoSession
 
     public static bool Confirm()
     {
-        Console.Write("Код показа из чата Codex (ввод скрыт): ");
+        Console.Write("Код временного показа (20 знаков, ввод скрыт): ");
         var code = new StringBuilder();
         if (Console.IsInputRedirected)
             code.Append(Console.ReadLine());

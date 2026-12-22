@@ -286,6 +286,9 @@
 .order-state[data-state="В работе"] { color: #ffce90; background: #ffce9016; }
 .order-state[data-state="Завершён"] { color: #9ee599; background: #9ee59916; }
 .order-state[data-state="Отменён"] { color: var(--muted); background: #ffffff10; }
+.review-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.review-line .item-price { display: block; color: var(--muted); font-size: 14px; }
+.review-line strong { white-space: nowrap; }
 .receipt-line, .receipt-line a { display: flex; align-items: center; gap: 16px; }
 .receipt-line { justify-content: space-between; }
 .receipt-line strong { flex-shrink: 0; }

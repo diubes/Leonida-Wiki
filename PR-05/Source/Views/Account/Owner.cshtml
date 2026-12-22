@@ -1,0 +1,13 @@
+<link rel="stylesheet" href="/account.css" asp-append-version="true">
+<div class="wrap page auth">
+    <div class="eyebrow">Профиль · Настройка доступа</div>
+    <h1>Права администратора</h1>
+    <p>Права получит только ваш аккаунт на этом компьютере. Второго владельца назначить нельзя.</p>
+    <form method="post" class="stack panel" asp-antiforgery="true" autocomplete="off">
+        <div asp-validation-summary="All" role="alert"></div>
+        <label>Пароль вашего аккаунта<input name="currentPassword" type="password" maxlength="100" required autocomplete="current-password"></label>
+        <label>Мастер-пароль<input name="masterPassword" type="password" maxlength="64" required placeholder="Личный код владельца" autocomplete="off" spellcheck="false"></label>
+        <button class="btn main">Получить права администратора</button>
+        <a class="link" href="/profile">Вернуться в профиль</a>
+    </form>
+</div>

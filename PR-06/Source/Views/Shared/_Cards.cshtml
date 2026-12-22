@@ -21,7 +21,7 @@
         var url = topicIds?.Contains(a.Id) == true
             ? Url.RouteUrl("Guide", new { section = sectionKey, topic = a.Image, q })
             : Url.Action("Read", "Home", new { id = a.Id, q, category, saved });
-        <article class="card" id="article-@a.Id" data-id="@a.Id">
+        <article class="card" id="article-@a.Id" data-id="@a.Id" tabindex="-1" hidden="@(saved != null)">
             <a href="@url">
                 <div class="photo"><img src="/img/@(a.Image).jpg" alt="" loading="lazy"></div>
                 <div class="caption">

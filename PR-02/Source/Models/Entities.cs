@@ -13,7 +13,7 @@ public class Member : Entity
 {
     [Required, StringLength(40)] public string Name { get; set; } = "";
     [Required, EmailAddress, StringLength(120)] public string Email { get; set; } = "";
-    public bool IsAdmin { get; set; }
+    [BindNever] public bool IsAdmin { get; private set; }
     [BindNever] public string PasswordHash { get; set; } = "";
     [BindNever] public string Stamp { get; set; } = Guid.NewGuid().ToString();
     [NotMapped, StringLength(100, MinimumLength = 8)] public string? NewPassword { get; set; }

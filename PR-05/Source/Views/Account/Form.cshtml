@@ -1,17 +1,42 @@
 @model AccountForm
-@{bool register = ViewBag.Register;}
-<div class="wrap page auth">
-<div class="eyebrow">Leonida Wiki</div><h1>@ViewBag.Title</h1>
-<form method="post" class="stack panel" asp-antiforgery="true">
-<div asp-validation-summary="All"></div>
-<input type="hidden" asp-for="ReturnUrl">
-@if(register){
-    <label>Имя<input asp-for="Name" autocomplete="name" required maxlength="40"></label>
+@inject IConfiguration Settings
+@{
+    bool register = ViewBag.Register;
+    bool demo = Settings.GetValue<bool>("PracticeDemo");
 }
-<label>Электронная почта<input asp-for="Email" type="email" autocomplete="username" required maxlength="120"></label>
-<label>Пароль<input asp-for="Password" type="password" minlength="8" maxlength="100" required placeholder="От 8 символов" autocomplete="@(register ? "new-password" : "current-password")"></label>
-<label class="check"><input asp-for="Remember"> Запомнить меня на 14 дней</label>
-<button class="btn main">@(register ? "Создать аккаунт" : "Войти")</button>
-<a class="link" asp-action="@(register ? "Login" : "Register")" asp-route-returnUrl="@Model.ReturnUrl">@(register ? "Уже есть аккаунт? Войти" : "Создать аккаунт")</a>
-</form>
+<link rel="stylesheet" href="/account.css" asp-append-version="true">
+<div class="wrap page auth">
+    <div class="eyebrow">Leonida Wiki</div>
+    <h1>@ViewBag.Title</h1>
+    @if (demo)
+    {
+        <p class="account-note">Временный показ. Данные для входа администратора находятся в окне запуска. При остановке сервера эта база исчезнет.</p>
+    }
+    <form method="post" class="stack panel" asp-antiforgery="true">
+        <div asp-validation-summary="All" role="alert"></div>
+        <input type="hidden" asp-for="ReturnUrl">
+        @if (register)
+        {
+            <label>Имя<input asp-for="Name" autocomplete="name" required maxlength="40"></label>
+        }
+        <label>Электронная почта<input asp-for="Email" type="email" autocomplete="username" required maxlength="120" spellcheck="false"></label>
+        <div class="password-row">
+            <label for="Password">Пароль</label>
+            <input asp-for="Password" type="password" minlength="8" maxlength="100" required placeholder="От 8 символов" autocomplete="@(register ? "new-password" : "current-password")">
+            <button type="button" class="password-toggle" aria-controls="Password" hidden>Показать</button>
+        </div>
+        <span id="keyboard-warning" role="status" hidden>Включён Caps Lock</span>
+        <label class="check"><input asp-for="Remember"> Запомнить меня на 14 дней</label>
+        <button class="btn main">@(register ? "Создать аккаунт" : "Войти")</button>
+        <a class="link" asp-action="@(register ? "Login" : "Register")" asp-route-returnUrl="@Model.ReturnUrl">@(register ? "Уже есть аккаунт? Войти" : "Создать аккаунт")</a>
+    </form>
+    @if (!demo)
+    {
+        <details class="account-note">
+            <summary>Как войти на другом компьютере?</summary>
+            <p>Аккаунты хранятся в базе этой копии сайта. Регистрация создаёт покупателя. Для переноса нужна своя база.</p>
+            <p>Если в базе ещё нет владельца, войдите как покупатель и в профиле выберите «Получить права администратора». Потребуется мастер-пароль.</p>
+        </details>
+    }
 </div>
+<script src="/account.js" asp-append-version="true" defer></script>

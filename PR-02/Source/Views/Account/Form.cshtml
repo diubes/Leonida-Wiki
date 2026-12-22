@@ -1,0 +1,17 @@
+@model AccountForm
+@{bool register = ViewBag.Register;}
+<div class="wrap page auth">
+<div class="eyebrow">Leonida Wiki</div><h1>@ViewBag.Title</h1>
+<form method="post" class="stack panel" asp-antiforgery="true">
+<div asp-validation-summary="All"></div>
+<input type="hidden" asp-for="ReturnUrl">
+@if(register){
+    <label>Имя<input asp-for="Name" autocomplete="name" required maxlength="40"></label>
+}
+<label>Электронная почта<input asp-for="Email" type="email" autocomplete="username" required maxlength="120"></label>
+<label>Пароль<input asp-for="Password" type="password" minlength="8" maxlength="100" required placeholder="От 8 символов" autocomplete="@(register ? "new-password" : "current-password")"></label>
+<label class="check"><input asp-for="Remember"> Запомнить меня на 14 дней</label>
+<button class="btn main">@(register ? "Создать аккаунт" : "Войти")</button>
+<p>Для управления статьями откройте Show-Admin.cmd. Данные временного входа появятся в консоли.</p>
+</form>
+</div>

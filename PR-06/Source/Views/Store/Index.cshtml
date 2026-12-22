@@ -53,7 +53,7 @@
             }
             <label class="store-search">
                 <svg aria-hidden="true"><use href="#search"/></svg>
-                <input type="search" name="q" value="@query" placeholder="Поиск товаров" aria-label="Поиск товаров">
+                <input type="search" name="q" value="@query" maxlength="100" placeholder="Поиск товаров" aria-label="Поиск товаров">
             </label>
             <select name="sort" aria-label="Сортировка">
                 <option value="">По умолчанию</option>
@@ -71,7 +71,16 @@
         {
             <div class="empty">
                 <h3>Товаров не найдено</h3>
-                <a class="link" asp-action="Index">Показать весь каталог <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                @if (ViewBag.TotalCount > 0 && !string.IsNullOrEmpty(query))
+                {
+                    <a class="link" asp-action="Index" asp-route-q="@query" asp-route-sort="@sort">
+                        Искать во всех разделах <svg aria-hidden="true"><use href="#arrow"/></svg>
+                    </a>
+                }
+                else
+                {
+                    <a class="link" asp-action="Index">Показать весь каталог <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                }
             </div>
         }
     </section>

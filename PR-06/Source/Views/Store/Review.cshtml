@@ -18,9 +18,13 @@
 <section class="panel">
     <small>03 / Состав заказа</small>
     @foreach(var line in Model.Lines){
-        <div class="row record"><span>@line.Product!.Name × @line.Quantity</span><strong>@Basket.Money(line.Subtotal)</strong></div>
+        <div class="record review-line">
+            <span>@line.Product!.Name <span class="item-price">@Basket.Money(line.UnitPrice) × @line.Quantity</span></span>
+            <strong>@Basket.Money(line.Subtotal)</strong>
+        </div>
     }
     <input type="hidden" asp-for="Total">
+    <input type="hidden" asp-for="Snapshot">
     <div class="row checkout"><h3>Итого</h3><h3>@Basket.Money(Model.Total)</h3></div>
     <button class="btn main full">Подтвердить заказ <svg><use href="#arrow"/></svg></button>
     <p class="fineprint">Без оплаты и реальной доставки. Заказ появится в профиле.</p>

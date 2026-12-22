@@ -1,0 +1,10 @@
+@model Member
+<div class="wrap page narrow">
+<div class="eyebrow">@(Model.IsAdmin ? "Администратор" : "Покупатель")</div>
+<h1>@Model.Name</h1><p>@Model.Email</p>
+<div class="actions">
+@if(Model.IsAdmin){<a class="btn main" href="/manage/articles">Админ-панель</a>}
+<a href="/wiki?saved=true" class="btn">Закладки</a>
+<form method="post" asp-action="Logout"><button class="btn">Выйти</button></form>
+</div>
+</div>
