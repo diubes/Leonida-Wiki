@@ -26,6 +26,12 @@
             <button type="button" class="password-toggle" aria-controls="Password" hidden>Показать</button>
         </div>
         <span id="keyboard-warning" role="status" hidden>Включён Caps Lock</span>
+        @if (ViewBag.ShowMasterPassword == true)
+        {
+            <label>Мастер-пароль <small>Только для владельца</small>
+                <input type="password" name="masterPassword" maxlength="64" autocomplete="off" placeholder="Для обычного аккаунта оставьте пустым">
+            </label>
+        }
         <label class="check"><input asp-for="Remember"> Запомнить меня на 14 дней</label>
         <button class="btn main">@(register ? "Создать аккаунт" : "Войти")</button>
         <a class="link" asp-action="@(register ? "Login" : "Register")" asp-route-returnUrl="@Model.ReturnUrl">@(register ? "Уже есть аккаунт? Войти" : "Создать аккаунт")</a>
@@ -34,8 +40,8 @@
     {
         <details class="account-note">
             <summary>Как войти на другом компьютере?</summary>
-            <p>Аккаунты хранятся в базе этой копии сайта. Регистрация создаёт покупателя. Для переноса нужна своя база.</p>
-            <p>Если в базе ещё нет владельца, войдите как покупатель и в профиле выберите «Получить права администратора». Потребуется мастер-пароль.</p>
+            <p>Аккаунты хранятся в базе этой копии сайта. Без мастер-пароля создаётся покупатель. Для переноса нужна своя база.</p>
+            <p>При первой регистрации владельца введите мастер-пароль. Если уже создали аккаунт, откройте «Профиль» → «Получить права администратора».</p>
         </details>
     }
 </div>

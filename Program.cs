@@ -76,6 +76,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddFixedWindowLimiter("registration", limit =>
+    {
+        limit.PermitLimit = 8;
+        limit.Window = TimeSpan.FromMinutes(1);
+    });
     options.AddFixedWindowLimiter("owner", limit =>
     {
         limit.PermitLimit = 5;
