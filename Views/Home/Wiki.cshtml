@@ -8,7 +8,7 @@
     var searchPath = current == null ? Url.Action("Wiki", "Home")
         : Url.RouteUrl("Guide", new { section = current.Key });
 }
-<div class="wrap page guide-list" data-saved="@(saved ? "yes" : "no")">
+<div class="wrap page guide-list @(!string.IsNullOrEmpty(query) ? "guide-search" : "")" data-saved="@(saved ? "yes" : "no")">
     @if (current != null)
     {
         <nav class="guide-crumbs" aria-label="Хлебные крошки">
@@ -46,8 +46,8 @@
                 </nav>
             }
             <form class="filters" action="@searchPath" method="get" role="search">
-                <input id="searchbox" type="search" name="q" value="@query"
-                       placeholder="@(current == null ? "Поиск по названию или тексту" : "Поиск в разделе")" aria-label="Поиск">
+                <input id="searchbox" type="search" name="q" value="@query" maxlength="100"
+                       placeholder="@(current == null ? "Поиск на русском и английском" : "Поиск в разделе")" aria-label="Поиск">
                 @if (current == null)
                 {
                     <select name="category" aria-label="Раздел">
@@ -59,7 +59,7 @@
                     </select>
                 }
                 <button class="btn main">Найти</button>
-                @if (current == null || !string.IsNullOrEmpty(query))
+                @if ((ViewBag.Category != null && current == null) || !string.IsNullOrEmpty(query))
                 {
                     <a href="@searchPath">Сбросить</a>
                 }
@@ -73,6 +73,23 @@
     <partial name="_Cards" model="Model"/>
     <div class="empty" hidden="@(Model.Count > 0)">
         <h3>@(saved ? "В закладках пока пусто" : "Статей не найдено")</h3>
-        <a asp-action="Wiki" class="link">Открыть все статьи →</a>
+        @if (!saved && !string.IsNullOrWhiteSpace(query) && ViewBag.Category != null)
+        {
+            <p>Проверь другие разделы. Например, имя персонажа может встретиться в описании локации.</p>
+            <a asp-action="Wiki" asp-route-q="@query" class="link">Искать во всех разделах →</a>
+        }
+        else if (!saved && !string.IsNullOrWhiteSpace(query))
+        {
+            <p>Попробуй часть названия или имя на английском.</p>
+            <div class="guide-examples">
+                <a asp-action="Wiki" asp-route-q="Вайс-Сити" class="btn">Вайс-Сити</a>
+                <a asp-action="Wiki" asp-route-q="Lucia" class="btn">Lucia</a>
+                <a asp-action="Wiki" asp-route-q="Катера" class="btn">Катера</a>
+            </div>
+        }
+        else
+        {
+            <a asp-action="Wiki" class="link">Открыть все статьи →</a>
+        }
     </div>
 </div>

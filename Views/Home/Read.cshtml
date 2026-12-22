@@ -7,7 +7,14 @@
 <div id="reading" aria-hidden="true"></div>
 <div class="wrap page guide-read">
     <nav class="guide-crumbs" aria-label="Хлебные крошки">
-        <a asp-action="Wiki">Энциклопедия</a>
+        @if (ViewBag.BackToList is string back)
+        {
+            <a href="@(back)#article-@Model.Id" class="link">@(ViewBag.FromSaved == true ? "К закладкам" : "К результатам поиска")</a>
+        }
+        else
+        {
+            <a asp-action="Wiki">Энциклопедия</a>
+        }
         @if (current != null)
         {
             <a asp-route="Guide" asp-route-section="@current.Key" asp-route-topic="">@Model.Category</a>

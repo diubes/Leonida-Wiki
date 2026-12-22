@@ -103,3 +103,28 @@
     .guide-tabs { gap: 3px; font-size: 12px }
     .guide-tabs a { padding-inline: 6px }
 }
+
+/* В результатах поиска помещаем рядом с фото фрагмент статьи. */
+.guide-list .card { scroll-margin-top: 20px }
+.guide-list .card:target { border-color: var(--mint); box-shadow: 0 0 0 2px var(--mint) }
+.guide-search .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.guide-search .card > a { display: grid; grid-template-columns: 35% minmax(0, 1fr); height: 100% }
+.guide-search .photo { aspect-ratio: auto; position: relative; min-height: 165px }
+.guide-search .photo img { position: absolute; inset: 0 }
+.guide-search .save { left: 10px; top: 10px; right: auto }
+.guide-original { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere }
+.guide-preview {
+    margin: 12px 0 0; font-size: 14px; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.guide-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.guide-examples .btn { padding: 6px 14px; min-height: 38px }
+@media (max-width: 930px) {
+    .guide-search .articles { grid-template-columns: 1fr }
+}
+@media (max-width: 560px) {
+    .guide-search .card > a { grid-template-columns: 32% minmax(0, 1fr) }
+    .guide-preview { font-size: 13px; margin-top: 8px }
+    .guide-search .photo { min-height: 135px }
+    .guide-search .save { left: 6px; top: 6px }
+}

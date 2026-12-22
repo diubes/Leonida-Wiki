@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Data;
@@ -56,11 +57,15 @@ public class HomeController(AppDbContext db) : Controller
 
         var key = topic.ToLowerInvariant();
         var article = Articles.FirstOrDefault(a => a.Category == current.Category && a.Image == key);
+        if (!string.IsNullOrWhiteSpace(q))
+            ViewBag.BackToList = Url.RouteUrl("Guide", new { section = current.Key, topic = "", q });
         return article == null ? NotFound() : ShowArticle(article);
     }
 
     private IActionResult ShowList(string? q, string? category, bool saved, GuideSection? current = null)
     {
+        q = q?.Trim();
+        if (q?.Length > 100) q = q[..100];
         var query = Articles;
         if (!string.IsNullOrEmpty(category)) query = query.Where(a => a.Category == category);
         var list = query.ToList();
@@ -77,15 +82,34 @@ public class HomeController(AppDbContext db) : Controller
         ViewBag.Query = q;
         ViewBag.Category = category;
         if (!string.IsNullOrWhiteSpace(q))
-            list = list.Where(a => $"{a.Title} {a.Original} {a.Intro} {a.Body}"
-                .Contains(q.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+        {
+            // SQLite различает регистр кириллицы. Сравниваем текст выбранного раздела в C#.
+            var words = Normalize(q).Split([' ', '-', '–', '—', '\t'], StringSplitOptions.RemoveEmptyEntries)
+                .Distinct().ToArray();
+
+            int Matches(string text) => words.Count(Normalize(text).Contains);
+            list = list.Where(a => words.Length > 0 &&
+                    Matches($"{a.Title} {a.Original} {a.Intro} {a.Body}") == words.Length)
+                .OrderByDescending(a => Matches($"{a.Title} {a.Original}")).ToList();
+
+            // Делим текст по концам предложений и выбираем лучшее совпадение для карточки.
+            ViewBag.Previews = list.ToDictionary(a => a.Id, a =>
+                Regex.Split($"{a.Intro}\n{a.Body}", @"(?<=[.!?])\s+|\n+").MaxBy(Matches));
+        }
         return View("Wiki", list);
     }
 
+    private static string Normalize(string text) => text.ToLowerInvariant().Replace('ё', 'е');
+
     [HttpGet("/wiki/{id:int:min(1)}")]
-    public IActionResult Read(int id)
+    public IActionResult Read(int id, string? q, string? category, bool saved = false)
     {
         var article = db.Articles.Find(id);
+        if (saved || !string.IsNullOrWhiteSpace(q) || !string.IsNullOrEmpty(category))
+        {
+            ViewBag.FromSaved = saved;
+            ViewBag.BackToList = Url.Action(nameof(Wiki), new { q, category, saved = saved ? "true" : null });
+        }
         return article == null ? NotFound() : ShowArticle(article);
     }
 

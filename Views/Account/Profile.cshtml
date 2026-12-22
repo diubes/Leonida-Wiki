@@ -1,23 +1,57 @@
 @model Member
+@{
+    var orders = (List<Order>)ViewBag.Orders;
+    var counts = orders.GroupBy(o => o.Status).ToDictionary(group => group.Key, group => group.Count());
+}
 <div class="wrap page narrow">
-<div class="eyebrow">@(Model.IsAdmin ? "Администратор" : "Покупатель")</div>
-<h1>@Model.Name</h1><p>@Model.Email</p>
-<div class="actions">
-@if(Model.IsAdmin){<a class="btn main" href="/manage">Админ-панель</a>}
-<a href="/wiki?saved=true" class="btn">Закладки</a>
-<form method="post" asp-action="Logout"><button class="btn">Выйти</button></form>
+    <div class="eyebrow">@(Model.IsAdmin ? "Администратор" : "Покупатель")</div>
+    <h1>@Model.Name</h1>
+    <p>@Model.Email</p>
+    <div class="actions">
+        @if (Model.IsAdmin)
+        {
+            <a class="btn main" href="/manage">Админ-панель</a>
+        }
+        <a href="/wiki?saved=true" class="btn">Закладки</a>
+        <form method="post" asp-action="Logout"><button class="btn">Выйти</button></form>
+    </div>
+
+    <div class="row checkout order-heading" id="orders">
+        <h2>Мои заказы</h2>
+        @if (counts.Count > 1)
+        {
+            <select id="order-status" aria-label="Статус заказа" hidden>
+                <option value="">Все заказы (@orders.Count)</option>
+                @foreach (var state in Order.States.Where(counts.ContainsKey))
+                {
+                    <option value="@state">@state (@counts[state])</option>
+                }
+            </select>
+        }
+    </div>
+    @if (orders.Count == 0)
+    {
+        <p>Здесь появятся заказы из <a href="/shop" class="link">магазина</a>.</p>
+    }
+    @foreach (var order in orders)
+    {
+        <details class="panel order-card" data-state="@order.Status">
+            <summary>
+                <span>№@order.Id <time>@order.Created.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</time></span>
+                <span class="order-state" data-state="@order.Status">@order.Status</span>
+                <strong>@Basket.Money(order.Total)</strong>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="record">@order.Customer · Самовывоз · @order.Pickup</div>
+            @foreach (var line in order.Lines)
+            {
+                <div class="row record">
+                    <span>@line.Product!.Name × @line.Quantity</span>
+                    <strong>@Basket.Money(line.Subtotal)</strong>
+                </div>
+            }
+            <a class="link" href="/orders/@order.Id">Открыть заказ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+    }
 </div>
-<h2 class="checkout">Мои заказы</h2>
-@{var orders = (List<Order>)ViewBag.Orders;}
-@if(orders.Count==0){<p>Здесь появятся заказы из <a href="/shop" class="link">магазина</a>.</p>}
-@foreach(var order in orders){
-<details class="panel">
-<summary>№@order.Id · @order.Created.ToLocalTime().ToString("dd.MM.yyyy HH:mm") · @order.Status · @Basket.Money(order.Total)</summary>
-<div class="record">Получатель — @order.Customer · @order.Pickup</div>
-@foreach(var line in order.Lines){
-<div class="row record"><span>@line.Product!.Name × @line.Quantity</span><strong>@Basket.Money(line.Subtotal)</strong></div>
-}
-<a class="link checkout" href="/orders/@order.Id">Открыть заказ →</a>
-</details>
-}
-</div>
+<script defer src="/receipt.js" asp-append-version="true"></script>

@@ -251,3 +251,68 @@
     .store-line-photo { grid-row: 1 / 3; }
     .store-line > strong { grid-column: 2; }
 }
+
+/* Личный кабинет и чек */
+.order-heading h2 { margin: 0; }
+.order-heading select { width: auto; font-size: 15px; }
+.order-card summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(115px, auto) auto;
+    align-items: center;
+    gap: 14px;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+.order-card summary::-webkit-details-marker { display: none; }
+.order-card summary strong { text-align: right; }
+.order-card summary svg { color: var(--muted); }
+.order-card[open] summary svg { transform: rotate(180deg); }
+.order-card .link { margin-top: 16px; }
+.order-card .record { padding: 14px 0; gap: 6px; }
+.order-card time, .receipt time, .receipt-line .item-price {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+.order-state {
+    color: var(--mint);
+    background: #68e8de16;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 20px;
+}
+.order-state[data-state="В работе"] { color: #ffce90; background: #ffce9016; }
+.order-state[data-state="Завершён"] { color: #9ee599; background: #9ee59916; }
+.order-state[data-state="Отменён"] { color: var(--muted); background: #ffffff10; }
+.receipt-line, .receipt-line a { display: flex; align-items: center; gap: 16px; }
+.receipt-line { justify-content: space-between; }
+.receipt-line strong { flex-shrink: 0; }
+.receipt .btn { padding-inline: 16px; }
+.receipt [hidden], .order-heading [hidden] { display: none; }
+
+@media screen and (max-width: 580px) {
+    .order-card summary { grid-template-columns: 1fr auto auto; gap: 9px; }
+    .order-card summary > span:first-child { grid-column: 1 / -1; }
+    .order-card time { display: inline-block; margin-left: 6px; }
+    .order-card .order-state { justify-self: start; }
+    .receipt .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .receipt .btn { width: 100%; padding-inline: 5px; font-size: 13px; }
+    .receipt-line { gap: 10px; }
+    .receipt-line .thumb { display: none; }
+}
+
+/* В окне печати остаются только реквизиты заказа и позиции. */
+@media print {
+    body:has(.order-page) { background: white; color: black; color-scheme: light; }
+    body:has(.order-page) :is(header, footer, .notice, .basket-alert, .skip-main, .eyebrow, .actions, .thumb) { display: none; }
+    .order-page { width: 100%; max-width: none; padding: 0; }
+    .order-page * { color: black !important; background: none; animation: none !important; }
+    .order-page h1 { font-size: 22pt; }
+    .order-page h1::before { content: "Leonida Wiki · "; }
+    .order-page .receipt { border: none; padding: 0; overflow: visible; }
+    .receipt .order-state { padding: 0; }
+    .receipt-line { border-color: #aaa; break-inside: avoid; }
+    .receipt .checkout { break-after: avoid; }
+}
