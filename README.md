@@ -14,14 +14,16 @@
 
 ## Практические работы
 
-| Скачать | Задание | Что проверить |
-|---|---|---|
-| [ПР 1](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-01.zip) | [Razor и ViewBag](docs/01-razor.md) | Общий шаблон и количество статей на главной |
-| [ПР 2](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-02.zip) | [SQLite и CRUD](docs/02-data.md) | Изменение статьи, связи и выгрузка моделей в SQL/Scaffold |
-| [ПР 3](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-03.zip) | [Регистрация и вход](docs/03-account.md) | Cookie сеанса и вход на 14 дней |
-| [ПР 4](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-04.zip) | [Магазин и корзина](docs/04-store.md) | Фильтр, сортировка, оформление заказа |
-| [ПР 5](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-05.zip) | [Защита панели](docs/05-admin.md) | Ограничение доступа и CRUD пяти таблиц |
-| [ПР 6](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-06.zip) | [Маршрутизация](docs/06-routes.md) | Все задания, адреса статей и товаров, обработка 404 |
+[Открыть код всех этапов и скачать отчёты Word по отдельности](https://github.com/diubes/Leonida-Wiki/tree/practices)
+
+| Скачать | Задание | Что проверить | Исходники | Отчёт |
+|---|---|---|---|---|
+| [ПР 1](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-01.zip) | [Razor и ViewBag](docs/01-razor.md) | Общий шаблон и количество статей на главной | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-01) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-01/PR-01.docx) |
+| [ПР 2](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-02.zip) | [SQLite и CRUD](docs/02-data.md) | Изменение статьи, связи и выгрузка моделей в SQL/Scaffold | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-02) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-02/PR-02.docx) |
+| [ПР 3](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-03.zip) | [Регистрация и вход](docs/03-account.md) | Cookie сеанса и вход на 14 дней | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-03) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-03/PR-03.docx) |
+| [ПР 4](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-04.zip) | [Магазин и корзина](docs/04-store.md) | Фильтр, сортировка, оформление заказа | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-04) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-04/PR-04.docx) |
+| [ПР 5](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-05.zip) | [Защита панели](docs/05-admin.md) | Ограничение доступа и CRUD пяти таблиц | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-05) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-05/PR-05.docx) |
+| [ПР 6](https://github.com/diubes/Leonida-Wiki/releases/download/v1.2.0/PR-06.zip) | [Маршрутизация](docs/06-routes.md) | Все задания, адреса статей и товаров, обработка 404 | [Код](https://github.com/diubes/Leonida-Wiki/tree/practices/PR-06) | [Word](https://github.com/diubes/Leonida-Wiki/raw/refs/heads/practices/PR-06/PR-06.docx) |
 
 Папки в релизе содержат последовательные версии. В ветке main и в инструкциях по ссылкам разобран итоговый сайт. В нём появилась шестая таблица ProductCategories. Если убрать привязку товара к разделу, сам товар остаётся в каталоге.
 
