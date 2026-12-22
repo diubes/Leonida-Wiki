@@ -1,0 +1,40 @@
+@{
+    var path = Context.Request.Path;
+    string Active(string url) => (url == "/" ? path == "/" : path.StartsWithSegments(url)) ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ViewBag.Title · Leonida Wiki</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/site.css" asp-append-version="true">
+<script defer src="/site.js" asp-append-version="true"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3.5M14 9c2-2 2-3 5-3h2m-3-3 3 3-3 3"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img src="/mark.svg" alt="VI"> LEONIDA<span>WIKI</span></a>
+<nav>
+<a class="@Active("/")" href="/">Главная</a>
+<a class="@Active("/wiki")" href="/wiki">Энциклопедия</a>
+</nav>
+<div class="tools">
+<a class="icon" title="Поиск" aria-label="Поиск" href="/wiki#searchbox"><svg><use href="#search"/></svg></a>
+<a class="icon" title="Закладки" aria-label="Закладки" href="/wiki?saved=true"><svg><use href="#bookmark"/></svg></a>
+</div></div></header>
+<main>
+@if(TempData["Message"] is string message){<div class="wrap notice" role="status">@message</div>}
+@RenderBody()
+</main>
+<footer><div class="wrap row"><span>LEONIDA WIKI · Неофициальный учебный проект по GTA VI</span>
+<a href="https://www.rockstargames.com/VI/" target="_blank" rel="noopener">Rockstar Games ↗</a></div></footer>
+</body></html>

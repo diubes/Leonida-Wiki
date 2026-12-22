@@ -1,0 +1,7 @@
+@model Article
+<label>Заголовок<input asp-for="Title" required maxlength="70"></label>
+<label>Оригинальное название<input asp-for="Original" required maxlength="70"></label>
+<label>Раздел<select asp-for="Category">@foreach(var c in Article.Categories){<option>@c</option>}</select></label>
+<label>Иллюстрация<select asp-for="Image">@foreach(var a in WebApplication2.Data.Guide.Articles()){<option value="@a.Image">@a.Title</option>}</select></label>
+<label>Введение<textarea asp-for="Intro" rows="3" required maxlength="210"></textarea></label>
+<label>Текст статьи<textarea asp-for="Body" rows="10" required maxlength="6000"></textarea></label>

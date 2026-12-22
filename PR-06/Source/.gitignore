@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.db*
+*.sqlite*
+App_Data/
+*.log
+.env
+node_modules/
+publish/

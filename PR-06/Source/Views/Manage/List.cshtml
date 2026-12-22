@@ -1,0 +1,52 @@
+@model List<AdminRow>
+@{
+    var categoryEntry = (AdminSection)ViewBag.Section;
+    string? q = ViewBag.Query;
+}
+<div class="wrap page admin-list">
+    <div class="eyebrow">Админ-панель</div>
+    <div class="row heading">
+        <h1>@categoryEntry.Title</h1>
+        <a class="btn main" asp-action="Create">+ Добавить</a>
+    </div>
+    <form method="get" class="filters" role="search">
+        <input type="search" name="q" value="@q" placeholder="Поиск по таблице" aria-label="Поиск по таблице" maxlength="120"/>
+        <button class="btn">Найти</button>
+        @if(!string.IsNullOrEmpty(q)){<a asp-action="Index">Сбросить</a>}
+        <span>Записей · @Model.Count</span>
+    </form>
+    @if(Model.Count==0){
+        <div class="empty">@(string.IsNullOrEmpty(q) ? "Пока нет записей." : "По такому запросу ничего не нашлось.")</div>
+    } else {
+        <div class="admin-sheet">
+            <table aria-label="@categoryEntry.Title">
+                <thead><tr>
+                    <th scope="col">ID</th>
+                    @foreach(var column in categoryEntry.Columns){<th scope="col">@column</th>}
+                    <th scope="col">Действия</th>
+                </tr></thead>
+                <tbody>
+                @foreach(var row in Model){
+                    <tr>
+                        <td data-field="ID">#@row.Id</td>
+                        <td>
+                            <div class="admin-name">
+                            @if(row.Image is not null){ <img loading="lazy" src="/img/@(row.Image).jpg" alt="" class="@(categoryEntry.Key=="articles" ? "article-mini" : "")"/> }
+                            @if(row.Link is not null){
+                                <a href="@row.Link">@row.Name <span aria-hidden="true">↗</span></a>
+                            } else { <strong>@row.Name</strong> }
+                            </div>
+                        </td>
+                        <td data-field="@categoryEntry.Columns[1]">@row.Detail</td>
+                        <td data-field="@categoryEntry.Columns[2]">@row.Value</td>
+                        <td><div class="admin-tools">
+                            <a class="btn" asp-action="Edit" asp-route-id="@row.Id">Изменить</a>
+                            <a class="btn danger" asp-action="ConfirmDelete" asp-route-id="@row.Id">Удалить</a>
+                        </div></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

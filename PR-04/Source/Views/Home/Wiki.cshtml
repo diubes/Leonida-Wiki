@@ -1,0 +1,17 @@
+@model List<Article>
+<div class="wrap page" data-saved="@(ViewBag.Saved ? "yes" : "no")">
+<div class="eyebrow">Leonida Wiki</div><h1>@ViewBag.Title</h1>
+@if(ViewBag.Saved){
+    <p>Закладки хранятся в этом браузере. Нажми на значок на карточке, чтобы убрать статью.</p>
+}else{
+    <form class="filters" action="/wiki">
+    <input id="searchbox" type="search" name="q" value="@ViewBag.Query" placeholder="Поиск по названию или тексту" aria-label="Поиск">
+    <select name="category" aria-label="Раздел"><option value="">Все разделы</option>
+    @foreach(var c in Article.Categories){<option selected="@(ViewBag.Category == c)">@c</option>}
+    </select>
+    <button class="btn main">Найти</button><a href="/wiki">Сбросить</a>
+    </form>
+}
+<partial name="_Cards" model="Model"/>
+<div class="empty" hidden="@(Model.Count > 0)"><h3>@(ViewBag.Saved ? "В закладках пока пусто" : "Статей не найдено")</h3><a href="/wiki" class="link">Открыть все статьи →</a></div>
+</div>

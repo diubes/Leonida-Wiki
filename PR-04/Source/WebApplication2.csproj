@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>WebApplication2</RootNamespace>
+    <AssemblyName>Leonida</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SQL/Scaffold/**/*.cs" />
+    <None Include="SQL/Scaffold/**/*.cs" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+</Project>

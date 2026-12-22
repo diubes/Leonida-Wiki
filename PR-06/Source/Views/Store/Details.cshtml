@@ -1,0 +1,27 @@
+@model Product
+<div class="wrap page store-item">
+    <nav class="store-path" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <a asp-action="Index">Магазин</a>
+        @if (Model.Category is string categoryEntry)
+        {
+            <a asp-action="Index" asp-route-category="@categoryEntry">@categoryEntry</a>
+        }
+        <span aria-current="page">@Model.Name</span>
+    </nav>
+    <div class="store-detail">
+        <img src="/img/@(Model.Image).jpg" alt="@Model.Name">
+        <div>
+            <div class="eyebrow">@(Model.Category ?? "Без раздела")</div>
+            <h1>@Model.Name</h1>
+            <p>@Model.Description</p>
+            <strong>@Basket.Money(Model.Price)</strong>
+            <form method="post" asp-action="Add" asp-route-id="@Model.Id">
+                <button type="submit" class="btn main"><svg aria-hidden="true"><use href="#bag"/></svg> В корзину</button>
+            </form>
+            <p class="store-note">Учебный заказ без оплаты и доставки.</p>
+            <a class="link" asp-action="Index" asp-route-category="@ViewBag.Category" asp-route-q="@ViewBag.Query"
+               asp-route-sort="@ViewBag.Sort" asp-fragment="item-@Model.Id">← Вернуться в каталог</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+@model OrderLine
+@if(ViewBag.Orders.Count==0 || ViewBag.Products.Count==0){
+<p>Сначала добавьте <a class="link" href="/manage/orders">заказ</a> и <a class="link" href="/manage/products">товар</a>.</p>
+}
+<label>Заказ<select asp-for="OrderId" required>
+@foreach(var order in (List<Order>)ViewBag.Orders){<option value="@order.Id">№@order.Id · @order.Customer</option>}
+</select></label>
+<label>Товар<select asp-for="ProductId" required>
+@foreach(var p in (List<Product>)ViewBag.Products){<option data-price="@p.Price" value="@p.Id">@p.Name · @Basket.Money(p.Price)</option>}
+</select></label>
+<label>Цена за единицу в рублях<input asp-for="UnitPrice" min="1" max="1000000" required></label>
+<label>Количество<input asp-for="Quantity" min="1" max="99" required></label>

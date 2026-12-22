@@ -1,0 +1,7 @@
+@model Member
+<label>Имя<input asp-for="Name" required maxlength="40"></label>
+<label>Электронная почта<input readonly="@Model.IsAdmin" asp-for="Email" type="email" required maxlength="120"></label>
+<label>Новый пароль @(Model.Id == 0 ? "" : "(оставьте пустым, чтобы сохранить прежний)")
+<input asp-for="NewPassword" type="password" minlength="8" maxlength="100" required="@(Model.Id == 0)" autocomplete="new-password"></label>
+<div class="hint">@(Model.IsAdmin ? "Владелец сайта" : "Покупатель")</div>
+<p>После изменения учётной записи пользователю потребуется заново войти на сайт.</p>

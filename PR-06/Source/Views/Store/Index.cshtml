@@ -1,0 +1,79 @@
+@model List<Product>
+@{
+    string? category = ViewBag.Category;
+    string? query = ViewBag.Query;
+    string? sort = ViewBag.Sort;
+    var counts = (Dictionary<string, int>)ViewBag.Counts;
+    var cartCount = Basket.Read(Context.Session).Values.Sum();
+    bool filtered = !string.IsNullOrEmpty(category) || !string.IsNullOrEmpty(query) || !string.IsNullOrEmpty(sort);
+}
+<section class="store-banner">
+    <div class="wrap">
+        <nav class="store-path" aria-label="Хлебные крошки">
+            <a href="/">Главная</a>
+            <span aria-current="page">Магазин</span>
+        </nav>
+        <div class="row">
+            <h1>Сувениры из Леониды</h1>
+            <a class="btn glass" asp-action="Cart">
+                <svg aria-hidden="true"><use href="#bag"/></svg> Корзина (@cartCount)
+            </a>
+        </div>
+    </div>
+</section>
+<div class="wrap storefront">
+    <aside class="store-sidebar">
+        <h2>Разделы</h2>
+        <nav class="store-sections" aria-label="Разделы товаров">
+            <a asp-action="Index" asp-route-q="@query" asp-route-sort="@sort"
+               aria-current="@(string.IsNullOrEmpty(category) ? "page" : null)" data-shop-category="">
+                Все товары <span>@ViewBag.TotalCount</span>
+            </a>
+            @foreach (var categoryEntry in Product.Categories)
+            {
+                <a asp-action="Index" asp-route-category="@categoryEntry" asp-route-q="@query" asp-route-sort="@sort"
+                   aria-current="@(category == categoryEntry ? "page" : null)" data-shop-category="@categoryEntry">
+                    @categoryEntry <span>@counts.GetValueOrDefault(categoryEntry)</span>
+                </a>
+            }
+        </nav>
+    </aside>
+    <section class="store-results" aria-labelledby="results-title">
+        <div class="row">
+            <h2 id="results-title">@(category ?? "Все товары") <span>@Model.Count</span></h2>
+            @if (filtered)
+            {
+                <a class="link" asp-action="Index">Сбросить фильтры</a>
+            }
+        </div>
+        <form asp-action="Index" method="get" class="filters" role="search">
+            @if (!string.IsNullOrEmpty(category))
+            {
+                <input type="hidden" name="category" value="@category">
+            }
+            <label class="store-search">
+                <svg aria-hidden="true"><use href="#search"/></svg>
+                <input type="search" name="q" value="@query" placeholder="Поиск товаров" aria-label="Поиск товаров">
+            </label>
+            <select name="sort" aria-label="Сортировка">
+                <option value="">По умолчанию</option>
+                <option value="asc" selected="@(sort == "asc")">Сначала дешевле</option>
+                <option value="desc" selected="@(sort == "desc")">Сначала дороже</option>
+                <option value="name" selected="@(sort == "name")">По названию</option>
+            </select>
+            <button type="submit" class="btn main">Применить</button>
+        </form>
+        @if (Model.Count > 0)
+        {
+            <partial name="_ProductGrid" model="@((IReadOnlyList<Product>)ViewBag.Products)"/>
+        }
+        else
+        {
+            <div class="empty">
+                <h3>Товаров не найдено</h3>
+                <a class="link" asp-action="Index">Показать весь каталог <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            </div>
+        }
+    </section>
+    <p class="store-note">Учебный магазин. Заказы оформляются без оплаты и доставки.</p>
+</div>

@@ -1,0 +1,10 @@
+@model Entity
+<div class="wrap page narrow">
+<a class="link" asp-action="Index">← @ViewBag.Title</a>
+<h1>@(Model.Id == 0 ? "Новая запись" : $"Запись №{Model.Id}")</h1>
+<form class="panel stack" method="post" asp-antiforgery="true">
+<div asp-validation-summary="All"></div>
+<partial name="@((string)ViewBag.Fields)" model="Model"/>
+<div class="actions"><button class="btn main">Сохранить</button><a asp-action="Index">Отмена</a></div>
+</form>
+</div>

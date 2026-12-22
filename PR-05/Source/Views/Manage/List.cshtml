@@ -1,0 +1,16 @@
+@model List<AdminRow>
+<div class="wrap page">
+<a class="link" href="/manage">← Админ-панель</a>
+<div class="row heading"><h1>@ViewBag.Title</h1><a class="btn main" asp-action="Create">+ Добавить</a></div>
+@if(Model.Count == 0){<p>Записей пока нет.</p>}
+@foreach(var row in Model){
+    <div class="row record">
+        <span>#@row.Id · @row.Summary</span>
+        <div class="actions">
+        <a class="btn" asp-action="Edit" asp-route-id="@row.Id">Изменить</a>
+        <form asp-action="Delete" asp-route-id="@row.Id" method="post" data-confirm="Удалить запись #@row.Id вместе с зависимыми позициями, если это заказ?">
+        <button class="btn danger">Удалить</button>
+        </form></div>
+    </div>
+}
+</div>

@@ -1,0 +1,14 @@
+@model Dictionary<string,int>
+<div class="wrap page admin-home">
+    <div class="eyebrow">Управление сайтом</div>
+    <h1>Админ-панель</h1>
+    <div class="admin-sections">
+        @foreach(var categoryEntry in AdminSection.All){
+            <a class="panel" href="/manage/@categoryEntry.Key">
+                <div class="row"><small>Записей · @Model[categoryEntry.Key]</small><svg><use href="#arrow"/></svg></div>
+                <h2>@categoryEntry.Title</h2>
+                <p>@categoryEntry.Description</p>
+            </a>
+        }
+    </div>
+</div>

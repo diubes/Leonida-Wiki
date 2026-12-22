@@ -1,0 +1,10 @@
+@model Product
+<div class="wrap page">
+<a class="link" href="/shop">← Магазин</a>
+<div class="detail">
+<img class="cover" src="/img/@(Model.Image).jpg" alt="@Model.Name">
+<div><small>@Model.Category</small><h1>@Model.Name</h1>
+<p class="lead">@Model.Description</p>
+<h2>@Basket.Money(Model.Price)</h2>
+<form method="post" asp-action="Add" asp-route-id="@Model.Id"><button class="btn main">В корзину</button></form></div>
+</div></div>

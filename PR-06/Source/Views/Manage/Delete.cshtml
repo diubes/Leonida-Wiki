@@ -1,0 +1,25 @@
+@model AdminRow
+<div class="wrap page narrow">
+    <a class="link" asp-action="Index">← @ViewBag.Title</a>
+    <h1>@(ViewBag.Reason is string ? "Удаление недоступно" : $"Удалить запись №{Model.Id}?")</h1>
+    <div class="panel">
+        <h2>@Model.Name</h2>
+        <p>@Model.Detail · @Model.Value</p>
+        @if(ViewBag.Reason is string reason){
+            <p class="danger">@reason</p>
+            <a asp-action="Index" class="btn">Вернуться к списку</a>
+        }else{
+            @if(ViewBag.Title=="Разделы товаров"){
+                <p>Товар останется в общем каталоге без привязки к разделу.</p>
+            }else if(ViewBag.Title=="Заказы"){
+                <p>Все позиции этого заказа тоже будут удалены. Товары и покупатель останутся.</p>
+            }else{
+                <p>Это действие нельзя отменить.</p>
+            }
+            <form class="actions" method="post" asp-action="Delete" asp-route-id="@Model.Id">
+                <button class="btn danger">Подтвердить удаление</button>
+                <a asp-action="Index" class="btn">Отмена</a>
+            </form>
+        }
+    </div>
+</div>

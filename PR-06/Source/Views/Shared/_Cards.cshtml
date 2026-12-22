@@ -1,0 +1,42 @@
+@using WebApplication2.Controllers
+@model List<Article>
+@{
+    var sectionKey = (ViewBag.Section as GuideSection)?.Key;
+    var topicIds = ViewBag.TopicIds as HashSet<int>;
+    var previews = ViewBag.Previews as Dictionary<int, string?>;
+    string? q = ViewBag.Query;
+    string? category = ViewBag.Category;
+    string? saved = ViewBag.Saved == true ? "true" : null;
+}
+@if (ViewBag.Featured is int featured && featured > 0)
+{
+    <div class="row heading guide-featured">
+        <h2>В центре внимания <span>@featured из @ViewBag.Count</span></h2>
+        <a class="link" asp-action="Wiki" asp-route-saved="true"><svg aria-hidden="true"><use href="#bookmark"/></svg> Закладки</a>
+    </div>
+}
+<div class="grid articles" aria-label="Статьи">
+    @foreach (var a in Model)
+    {
+        var url = topicIds?.Contains(a.Id) == true
+            ? Url.RouteUrl("Guide", new { section = sectionKey, topic = a.Image, q })
+            : Url.Action("Read", "Home", new { id = a.Id, q, category, saved });
+        <article class="card" id="article-@a.Id" data-id="@a.Id">
+            <a href="@url">
+                <div class="photo"><img src="/img/@(a.Image).jpg" alt="" loading="lazy"></div>
+                <div class="caption">
+                    <small data-kind="@a.Category">@a.Category</small>
+                    <h3>@a.Title</h3>
+                    @if (previews != null)
+                    {
+                        <div class="guide-original">@a.Original</div>
+                        <p class="guide-preview">@previews[a.Id]</p>
+                    }
+                </div>
+            </a>
+            <button type="button" class="save icon" data-save="@a.Id" aria-label="Закладка — @a.Title">
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+            </button>
+        </article>
+    }
+</div>

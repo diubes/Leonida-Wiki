@@ -1,0 +1,130 @@
+/* Обложки разделов и навигация энциклопедии */
+.guide-people { --accent: var(--pink); --focus: 50% 34% }
+.guide-places { --accent: var(--mint); --focus: 50% 46% }
+.guide-vehicles { --accent: #ffbc7e; --focus: 66% 50% }
+
+.guide-index { margin-bottom: clamp(32px, 4vw, 58px) }
+.guide-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.65vw, 24px) }
+.guide-tile, .guide-hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    border-radius: 18px; background: var(--panel); color: white;
+}
+.guide-tile {
+    display: flex; align-items: flex-end; width: 100%; min-width: 0; aspect-ratio: 1.67;
+    min-height: 172px; padding: clamp(16px, 1.7vw, 26px);
+}
+.guide-tile img, .guide-hero img {
+    position: absolute; z-index: -2; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; object-position: var(--focus);
+}
+.guide-tile::before, .guide-hero::before {
+    content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit;
+    box-shadow: inset 0 0 0 1px var(--line);
+    background: linear-gradient(0deg, #090819f5, #0c0b21b0 29%, transparent 72%);
+}
+.guide-caption { width: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px }
+.guide-caption span {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 5px;
+    color: var(--accent); font-size: 11px; font-weight: 800;
+    letter-spacing: 1.3px; text-transform: uppercase; text-shadow: 0 1px 5px #090819;
+}
+.guide-caption span::before { content: ""; background: currentColor; width: 22px; height: 2px }
+.guide-caption h3 { font-size: clamp(21px, 2.2vw, 34px) }
+.guide-caption svg {
+    display: block; width: 38px; height: 38px; padding: 8px; border-radius: 50%;
+    border: 1px solid #ffffff60; background: #0e0e1766;
+}
+.guide-tile:is(:hover, :focus-visible) { color: white }
+.guide-tile:is(:hover, :focus-visible) svg { background: var(--accent); color: #141221; border-color: transparent }
+.guide-featured h2 span {
+    font-size: 14px; letter-spacing: 0; font-weight: 700; color: var(--muted);
+    white-space: nowrap; vertical-align: middle; margin-left: .5em;
+}
+.guide-featured .link svg { width: 17px }
+
+.guide-crumbs, .guide-tabs {
+    width: auto; height: auto; order: initial; justify-content: flex-start; flex-wrap: wrap;
+    font-weight: 700; color: var(--muted); line-height: 1.5;
+}
+.guide-crumbs { gap: 6px 12px; font-size: 14px; margin-bottom: 24px }
+.guide-crumbs a { display: inline-flex; height: auto; gap: 12px; align-items: center }
+.guide-crumbs a::after {
+    content: ""; width: 6px; height: 6px; border: solid var(--muted);
+    border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.guide-crumbs span { color: white; overflow-wrap: anywhere }
+.guide-hero { padding: clamp(22px, 4vw, 60px); display: grid; align-content: center; min-height: 190px }
+.guide-hero img { left: auto; width: 76% }
+.guide-hero::before { background: linear-gradient(90deg, #151225 24%, #151225b3 45%, transparent 91%) }
+.guide-hero .eyebrow {color: var(--accent)}
+.guide-hero h1 { margin: 8px 0 0 }
+.guide-controls { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin: 26px 0 30px }
+.guide-controls .filters { flex: 1 1 386px; margin: 0 }
+.guide-tabs { gap: 6px; font-size: 14px; margin-right: auto }
+.guide-tabs a { height: auto; min-height: 42px; padding: 7px 14px; border-radius: 10px }
+.guide-tabs a[aria-current] { color: white; background: #302f42 }
+.guide-result { margin-top: -6px }
+.guide-read .detail > div { min-width: 0 }
+.guide-read .detail small { overflow-wrap: anywhere }
+
+@media (prefers-reduced-motion: no-preference) {
+    .guide-caption svg { transition: background .2s, color .2s, transform .2s }
+    .guide-tile img { transition: transform .48s cubic-bezier(.2, .75, .3, 1) }
+    .guide-tile:is(:hover, :focus-visible) img { transform: scale(1.055) }
+    .guide-tile:is(:hover, :focus-visible) svg { transform: rotate(-35deg) }
+}
+@media (max-width: 860px) {
+    .guide-tile { padding: 14px; border-radius: 14px }
+    .guide-caption svg { width: 30px; height: 30px; padding: 5px }
+    .guide-hero { min-height: 160px }
+}
+@media (max-width: 715px) {
+    .guide-tiles { grid-template-columns: 1fr; gap: 12px }
+    .guide-tile { padding: 16px 19px; min-height: 0; height: clamp(125px, 36vw, 175px); aspect-ratio: auto }
+    .guide-caption h3 { font-size: 25px }
+    .guide-caption svg { width: 36px; height: 36px; padding: 7px }
+    .guide-featured h2 span { font-size: 12px; margin-left: 4px }
+    .guide-featured .link { font-size: 12px }
+    .guide-crumbs { margin-bottom: 18px; gap: 6px 9px; font-size: 13px }
+    .guide-crumbs a { gap: 9px }
+    .guide-hero { border-radius: 14px; min-height: 145px }
+    .guide-hero h1 { font-size: 32px }
+    .guide-hero img { width: 100% }
+    .guide-hero::before { background: linear-gradient(90deg, #151225f2, #1512258c 56%, #15122510) }
+    .guide-controls { gap: 14px; margin: 18px 0 22px }
+    .guide-tabs { gap: 4px; font-size: 13px }
+    .guide-tabs a { padding: 6px 9px; min-height: 38px }
+    .guide-tabs + .filters input { width: auto; min-width: 130px; flex: 1 1 132px }
+    .guide-tabs + .filters .btn { padding-inline: 14px }
+    .guide-tabs + .filters a { font-size: 13px }
+    .guide-read .detail { margin: 24px 0 36px }
+}
+@media (max-width: 400px) {
+    .guide-tabs { gap: 3px; font-size: 12px }
+    .guide-tabs a { padding-inline: 6px }
+}
+
+/* В результатах поиска помещаем рядом с фото фрагмент статьи. */
+.guide-list .card { scroll-margin-top: 20px }
+.guide-list .card:target { border-color: var(--mint); box-shadow: 0 0 0 2px var(--mint) }
+.guide-search .articles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.guide-search .card > a { display: grid; grid-template-columns: 35% minmax(0, 1fr); height: 100% }
+.guide-search .photo { aspect-ratio: auto; position: relative; min-height: 165px }
+.guide-search .photo img { position: absolute; inset: 0 }
+.guide-search .save { left: 10px; top: 10px; right: auto }
+.guide-original { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere }
+.guide-preview {
+    margin: 12px 0 0; font-size: 14px; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.guide-examples { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.guide-examples .btn { padding: 6px 14px; min-height: 38px }
+@media (max-width: 930px) {
+    .guide-search .articles { grid-template-columns: 1fr }
+}
+@media (max-width: 560px) {
+    .guide-search .card > a { grid-template-columns: 32% minmax(0, 1fr) }
+    .guide-preview { font-size: 13px; margin-top: 8px }
+    .guide-search .photo { min-height: 135px }
+    .guide-search .save { left: 6px; top: 6px }
+}

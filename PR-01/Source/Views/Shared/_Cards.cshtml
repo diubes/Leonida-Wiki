@@ -1,0 +1,12 @@
+@model List<Article>
+<div class="grid articles" aria-label="@(ViewBag.Featured is int n ? $"Статей в подборке: {n}" : "Статьи")">
+@foreach(var a in Model){
+    <article class="card" data-id="@a.Id">
+        <a asp-controller="Home" asp-action="Read" asp-route-id="@a.Id">
+        <div class="photo"><img src="/img/@(a.Image).jpg" alt=""></div>
+        <div class="caption"><small data-kind="@a.Category">@a.Category</small><h3>@a.Title</h3></div>
+        </a>
+        <button class="save icon" data-save="@a.Id" aria-label="Закладка — @a.Title"><svg><use href="#bookmark"/></svg></button>
+    </article>
+}
+</div>

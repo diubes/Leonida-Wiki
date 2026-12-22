@@ -1,0 +1,13 @@
+@model ProductCategory
+@{ var products = (List<Product>)ViewBag.Products; }
+@if(products.Count == 0){
+    <p>Все товары уже распределены. Выбери «Изменить» у нужной привязки или <a class="link" href="/manage/products/create">добавь товар</a> без раздела.</p>
+}
+<label>Товар<select asp-for="ProductId" required>
+    <option value="">Выбери товар без раздела</option>
+    @foreach(var product in products){<option value="@product.Id">@product.Name</option>}
+</select></label>
+<label>Раздел<select asp-for="Category" required>
+    @foreach(var category in Product.Categories){<option>@category</option>}
+</select></label>
+<p>Удаление привязки оставит сам товар в общем каталоге.</p>

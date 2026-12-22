@@ -1,0 +1,12 @@
+@model Dictionary<string, (string Label, int Count)>
+<div class="wrap page">
+<div class="eyebrow">Управление сайтом</div>
+<h1>Админ-панель</h1>
+<div class="grid products">
+@foreach(var entry in Model){
+<a class="panel" href="/manage/@entry.Key">
+<small>Записей · @entry.Value.Count</small>
+<div class="row"><h3>@entry.Value.Label</h3><svg><use href="#arrow"/></svg></div>
+</a>
+}
+</div></div>

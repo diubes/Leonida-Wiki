@@ -1,0 +1,26 @@
+@model IReadOnlyList<Product>
+@{
+    var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+}
+<div class="grid products">
+    @foreach (var product in Model)
+    {
+        <article class="card" id="item-@product.Id">
+            <a asp-route="Product" asp-route-id="@product.Id" asp-route-category="@ViewBag.Category"
+               asp-route-sort="@ViewBag.Sort" asp-route-q="@ViewBag.Query">
+                <div class="photo"><img alt="" src="/img/@(product.Image).jpg"></div>
+                <div class="caption">
+                    <small>@(product.Category ?? "Без раздела")</small>
+                    <h3>@product.Name</h3>
+                </div>
+            </a>
+            <form class="row" method="post" asp-action="Add" asp-route-id="@product.Id">
+                <input type="hidden" name="returnUrl" value="@returnUrl#item-@product.Id">
+                <strong>@Basket.Money(product.Price)</strong>
+                <button type="submit" class="btn main" aria-label="В корзину — @product.Name">
+                    <svg aria-hidden="true"><use href="#bag"/></svg> В корзину
+                </button>
+            </form>
+        </article>
+    }
+</div>

@@ -1,0 +1,27 @@
+@model List<Article>
+<div class="wrap page">
+<div class="eyebrow">Grand Theft Auto VI</div><h1>Галерея</h1>
+<div class="actions gallery-tabs">
+<a class="btn @(ViewBag.Category==null ? "main" : "")" href="/gallery">Все кадры</a>
+@foreach(var category in Article.Categories){
+<a asp-action="Gallery" asp-route-category="@category" class="btn @(ViewBag.Category==category ? "main" : "")">@category</a>
+}
+</div>
+@if(Model.Count==0){<p>В этом разделе пока нет кадров.</p>}
+<div class="stills">
+@foreach(var a in Model){
+    <button class="still" id="photo-@a.Image" data-title="@a.Title" data-url="/wiki/@a.Id">
+    <img src="/img/@(a.Image)-wide.jpg" loading="lazy" alt="@a.Original">
+    <span>@a.Title</span>
+    </button>
+}
+</div></div>
+<dialog id="viewer" aria-labelledby="frame-title">
+<div class="row frame-bar"><strong id="frame-title"></strong><button class="icon" aria-label="Закрыть" data-close>×</button></div>
+<img id="frame-img" alt="">
+<div class="row frame-bar">
+<div class="actions"><button class="btn" aria-label="Предыдущий кадр" data-step="-1">←</button><span id="frame-number"></span>
+<button class="btn" aria-label="Следующий кадр" data-step="1">→</button></div>
+<a class="link" id="go-article">К статье →</a>
+</div>
+</dialog>

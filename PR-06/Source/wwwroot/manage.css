@@ -1,0 +1,67 @@
+.skip-main{position:fixed;left:1rem;top:0;transform:translateY(-120%);padding:10px 20px;background:#fff;color:#170e23;z-index:20}
+.skip-main:focus{transform:translateY(0)}
+.manage-bar{border-bottom:1px solid var(--line);background:#161521}
+.manage-nav{display:flex;height:auto;justify-content:flex-start;gap:8px;flex-wrap:wrap;padding-block:12px;font-size:14px;font-weight:700}
+.manage-nav a{height:auto;display:inline-flex;padding:7px 12px;border-radius:8px}
+.manage-nav a[aria-current]{background:#68e8de20;color:var(--mint)}
+.manage-nav a:hover{background:#ffffff0b}
+.admin-home,.admin-list{padding-top:40px}
+.admin-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.admin-sections .panel{display:block;padding:24px;background:linear-gradient(145deg,#211f31,#181824)}
+.admin-sections .panel:hover{border-color:var(--pink);transform:translateY(-3px)}
+.admin-sections .row{color:var(--muted);margin-bottom:20px}
+.admin-sections .panel:nth-child(n+4) small{color:var(--pink)}
+.admin-sections small{margin:0}
+.admin-sections h2{font-size:clamp(20px,2vw,29px);margin-bottom:8px}
+.admin-sections p,.admin-list .filters span{font-size:14px;line-height:1.55;color:var(--muted);margin:0}
+.admin-list .heading h1{margin-bottom:0}
+.admin-list .filters{margin:0 0 22px}
+.admin-list .filters input{max-width:440px}
+.admin-list .filters span{margin-left:auto}
+.admin-sheet{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.admin-sheet table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;overflow-wrap:anywhere}
+.admin-sheet th,.admin-sheet td{padding:14px 16px}
+.admin-sheet td{border-top:1px solid var(--line)}
+.admin-sheet th{font-size:12px;font-weight:800;letter-spacing:.04em;background:#222133;color:#c5c3d6}
+.admin-sheet tbody tr:hover{background:#ffffff05}
+.admin-sheet td:first-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.admin-sheet td:last-child,.admin-sheet th:last-child{text-align:right}
+.admin-sheet td:nth-child(2){min-width:170px;width:33%}
+.admin-sheet td:nth-child(4){font-weight:700;font-variant-numeric:tabular-nums}
+.admin-name,.admin-tools{display:flex;align-items:center;gap:12px}
+.admin-name a{font-weight:800}
+.admin-name a span{color:var(--mint)}
+.admin-name img{width:53px;height:53px;object-fit:contain;background:#f1f1f3;border-radius:9px}
+.admin-name .article-mini{width:74px;object-fit:cover}
+.admin-tools{justify-content:flex-end;gap:8px}
+.admin-tools .btn{min-height:36px;font-size:13px;border-radius:9px;padding:0 12px}
+.admin-tools .danger{background:transparent}
+.btn.danger:hover{background:#632839}
+@media(max-width:980px){
+ .admin-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .manage-nav{font-size:13px;gap:3px}
+ .admin-sheet th,.admin-sheet td{padding:12px 9px}
+ .admin-tools .btn{padding-inline:9px}
+}
+@media(max-width:820px){
+ .admin-sheet,.admin-sheet table,.admin-sheet tbody,.admin-sheet tr,.admin-sheet td{display:block}
+ .admin-sheet{background:none;border:none;border-radius:0}
+ .admin-sheet tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+ .admin-sheet tr,.admin-sheet tbody tr:hover{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+ .admin-sheet thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .admin-sheet td,.admin-sheet td:nth-child(2){width:auto;min-width:0;border:none;padding:6px 0}
+ .admin-sheet td[data-field]::before{content:attr(data-field) "  ";color:var(--muted);font-weight:500;margin-right:8px}
+ .admin-tools{margin-top:8px;justify-content:flex-start}
+ .admin-list .filters input{max-width:none;flex-basis:100%}
+}
+@media(max-width:590px){
+ .admin-sections,.admin-sheet tbody{grid-template-columns:1fr}
+ .manage-nav{padding-block:8px;font-size:12px}
+ .manage-nav a{padding:6px 8px}
+ .admin-list h1{font-size:28px}
+ .admin-home,.admin-list{padding-top:28px}
+ .admin-list .heading{gap:15px}
+ .admin-list .filters span{font-size:12px}
+ .admin-sections .row{margin-bottom:10px}
+ .admin-sections .panel{padding:18px}
+}
