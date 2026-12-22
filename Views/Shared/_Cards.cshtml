@@ -1,12 +1,30 @@
+@using WebApplication2.Controllers
 @model List<Article>
-<div class="grid articles" aria-label="@(ViewBag.Featured is int n ? $"Статей в подборке: {n}" : "Статьи")">
-@foreach(var a in Model){
-    <article class="card" data-id="@a.Id">
-        <a asp-controller="Home" asp-action="Read" asp-route-id="@a.Id">
-        <div class="photo"><img src="/img/@(a.Image).jpg" alt=""></div>
-        <div class="caption"><small data-kind="@a.Category">@a.Category</small><h3>@a.Title</h3></div>
-        </a>
-        <button class="save icon" data-save="@a.Id" aria-label="Закладка — @a.Title"><svg><use href="#bookmark"/></svg></button>
-    </article>
+@{
+    var sectionKey = (ViewBag.Section as GuideSection)?.Key;
+    var topicIds = ViewBag.TopicIds as HashSet<int>;
 }
+@if (ViewBag.Featured is int featured && featured > 0)
+{
+    <div class="row heading guide-featured">
+        <h2>В центре внимания <span>@featured из @ViewBag.Count</span></h2>
+        <a class="link" asp-action="Wiki" asp-route-saved="true"><svg aria-hidden="true"><use href="#bookmark"/></svg> Закладки</a>
+    </div>
+}
+<div class="grid articles" aria-label="Статьи">
+    @foreach (var a in Model)
+    {
+        var url = topicIds?.Contains(a.Id) == true
+            ? Url.RouteUrl("Guide", new { section = sectionKey, topic = a.Image })
+            : Url.Action("Read", "Home", new { id = a.Id });
+        <article class="card" data-id="@a.Id">
+            <a href="@url">
+                <div class="photo"><img src="/img/@(a.Image).jpg" alt="" loading="lazy"></div>
+                <div class="caption"><small data-kind="@a.Category">@a.Category</small><h3>@a.Title</h3></div>
+            </a>
+            <button type="button" class="save icon" data-save="@a.Id" aria-label="Закладка — @a.Title">
+                <svg aria-hidden="true"><use href="#bookmark"/></svg>
+            </button>
+        </article>
+    }
 </div>

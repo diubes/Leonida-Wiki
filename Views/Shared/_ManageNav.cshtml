@@ -1,0 +1,9 @@
+@{ var current = ViewContext.RouteData.Values["controller"]?.ToString()?.ToLowerInvariant(); }
+<div class="manage-bar">
+    <nav class="wrap manage-nav" aria-label="Управление сайтом">
+        <a href="/manage" aria-current="@(current=="manage" ? "page" : null)">Обзор</a>
+        @foreach(var categoryEntry in AdminSection.All){
+            <a href="/manage/@categoryEntry.Key" aria-current="@(current==categoryEntry.Key ? "page" : null)">@categoryEntry.Title</a>
+        }
+    </nav>
+</div>

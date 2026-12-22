@@ -10,31 +10,36 @@ public abstract class CrudController<T>(AppDbContext db, string title) : AdminCo
 {
     protected AppDbContext Db => db;
     protected virtual IQueryable<T> Rows => db.Set<T>();
-    protected abstract string Summary(T item);
+    protected abstract AdminRow Summary(T item);
     protected abstract string? ValidateItem(T item, bool creating);
     protected virtual string? PreventDelete(T item) => null;
-    protected virtual void PrepareForm() { }
+    protected virtual void PrepareForm(T item) { }
+    private T? FindItem(int id) => Rows.SingleOrDefault(x => x.Id == id);
 
     [HttpGet("")]
-    public IActionResult Index()
+    public IActionResult Index(string? q)
     {
         ViewBag.Title = title;
-        var rows = Rows.AsNoTracking().OrderByDescending(x => x.Id).AsEnumerable()
-            .Select(x => new AdminRow(x.Id, Summary(x))).ToList();
-        return View("~/Views/Manage/List.cshtml", rows);
+        ViewBag.Section = AdminSection.All.Single(s => s.Title == title);
+        ViewBag.Query = q?.Trim();
+        var rows = Rows.AsNoTracking().OrderByDescending(x => x.Id).AsEnumerable().Select(Summary);
+        if (!string.IsNullOrWhiteSpace(q))
+            rows = rows.Where(x => $"#{x.Id} {x.Name} {x.Detail} {x.Value}"
+                .Contains(q.Trim(), StringComparison.OrdinalIgnoreCase));
+        return View("~/Views/Manage/List.cshtml", rows.ToList());
     }
 
     [HttpGet("create")]
     public IActionResult Create() => Form(new T());
 
     [HttpGet("{id:int:min(1)}")]
-    public IActionResult Edit(int id) => db.Find<T>(id) is T item ? Form(item) : NotFound();
+    public IActionResult Edit(int id) => FindItem(id) is T item ? Form(item) : NotFound();
 
     private IActionResult Form(T item)
     {
         ViewBag.Title = title;
         ViewBag.Fields = "~/Views/Manage/_" + typeof(T).Name + ".cshtml";
-        PrepareForm();
+        PrepareForm(item);
         return View("~/Views/Manage/Edit.cshtml", item);
     }
 
@@ -43,7 +48,7 @@ public abstract class CrudController<T>(AppDbContext db, string title) : AdminCo
 
     [HttpPost("{id:int:min(1)}")]
     public async Task<IActionResult> Update(int id) =>
-        db.Find<T>(id) is T item ? await Save(item, false) : NotFound();
+        FindItem(id) is T item ? await Save(item, false) : NotFound();
 
     private async Task<IActionResult> Save(T item, bool creating)
     {
@@ -64,10 +69,19 @@ public abstract class CrudController<T>(AppDbContext db, string title) : AdminCo
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet("{id:int:min(1)}/delete")]
+    public IActionResult ConfirmDelete(int id)
+    {
+        if (FindItem(id) is not T item) return NotFound();
+        ViewBag.Title = title;
+        ViewBag.Reason = PreventDelete(item);
+        return View("~/Views/Manage/Delete.cshtml", Summary(item));
+    }
+
     [HttpPost("{id:int:min(1)}/delete")]
     public IActionResult Delete(int id)
     {
-        if (db.Find<T>(id) is not T item) return NotFound();
+        if (FindItem(id) is not T item) return NotFound();
         if (PreventDelete(item) is string reason) TempData["Message"] = reason;
         else
         {

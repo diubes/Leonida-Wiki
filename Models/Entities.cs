@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace WebApplication2.Models;
 
@@ -24,7 +25,19 @@ public class Product : Entity
     [Required, StringLength(70)] public string Name { get; set; } = "";
     [Required, StringLength(500)] public string Description { get; set; } = "";
     [Required] public string Image { get; set; } = "";
-    [Required] public string Category { get; set; } = "";
+    [BindNever, ValidateNever] public ProductCategory? Section { get; set; }
+
+    // Форма редактирует название раздела, в базе оно хранится только в связи.
+    [NotMapped]
+    public string? Category
+    {
+        get => Section?.Category;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value)) Section = null;
+            else (Section ??= new ProductCategory()).Category = value;
+        }
+    }
     [Range(1, 1000000)] public int Price { get; set; }
     public static readonly Dictionary<string,string> Pictures = new()
     {

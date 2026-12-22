@@ -1,17 +1,78 @@
+@using WebApplication2.Controllers
 @model List<Article>
-<div class="wrap page" data-saved="@(ViewBag.Saved ? "yes" : "no")">
-<div class="eyebrow">Leonida Wiki</div><h1>@ViewBag.Title</h1>
-@if(ViewBag.Saved){
-    <p>Закладки хранятся в этом браузере. Нажми на значок на карточке, чтобы убрать статью.</p>
-}else{
-    <form class="filters" action="/wiki">
-    <input id="searchbox" type="search" name="q" value="@ViewBag.Query" placeholder="Поиск по названию или тексту" aria-label="Поиск">
-    <select name="category" aria-label="Раздел"><option value="">Все разделы</option>
-    @foreach(var c in Article.Categories){<option selected="@(ViewBag.Category == c)">@c</option>}
-    </select>
-    <button class="btn main">Найти</button><a href="/wiki">Сбросить</a>
-    </form>
+@{
+    var current = ViewBag.Section as GuideSection;
+    var sections = (GuideSection[])ViewBag.Sections;
+    bool saved = ViewBag.Saved;
+    string? query = ViewBag.Query;
+    var searchPath = current == null ? Url.Action("Wiki", "Home")
+        : Url.RouteUrl("Guide", new { section = current.Key });
 }
-<partial name="_Cards" model="Model"/>
-<div class="empty" hidden="@(Model.Count > 0)"><h3>@(ViewBag.Saved ? "В закладках пока пусто" : "Статей не найдено")</h3><a href="/wiki" class="link">Открыть все статьи →</a></div>
+<div class="wrap page guide-list" data-saved="@(saved ? "yes" : "no")">
+    @if (current != null)
+    {
+        <nav class="guide-crumbs" aria-label="Хлебные крошки">
+            <a asp-action="Index">Главная</a>
+            <a asp-action="Wiki">Энциклопедия</a>
+            <span aria-current="page">@current.Category</span>
+        </nav>
+        <div class="guide-hero guide-@current.Key">
+            <img src="/img/@(current.Cover).jpg" alt="">
+            <div class="eyebrow">Мир GTA VI</div>
+            <h1>@current.Category</h1>
+        </div>
+    }
+    else
+    {
+        <div class="eyebrow">Leonida Wiki</div>
+        <h1>@ViewBag.Title</h1>
+    }
+    @if (saved)
+    {
+        <p>Закладки хранятся в этом браузере. Нажми на значок на карточке, чтобы убрать статью.</p>
+    }
+    else
+    {
+        <div class="guide-controls">
+            @if (current != null)
+            {
+                <nav class="guide-tabs" aria-label="Разделы вики">
+                    <a asp-action="Wiki" asp-route-q="@query">Все</a>
+                    @foreach (var entry in sections)
+                    {
+                        <a asp-route="Guide" asp-route-section="@entry.Key" asp-route-q="@query"
+                           aria-current="@(entry == current ? "page" : null)">@entry.Category</a>
+                    }
+                </nav>
+            }
+            <form class="filters" action="@searchPath" method="get" role="search">
+                <input id="searchbox" type="search" name="q" value="@query"
+                       placeholder="@(current == null ? "Поиск по названию или тексту" : "Поиск в разделе")" aria-label="Поиск">
+                @if (current == null)
+                {
+                    <select name="category" aria-label="Раздел">
+                        <option value="">Все разделы</option>
+                        @foreach (var c in Article.Categories)
+                        {
+                            <option selected="@(ViewBag.Category == c)">@c</option>
+                        }
+                    </select>
+                }
+                <button class="btn main">Найти</button>
+                @if (current == null || !string.IsNullOrEmpty(query))
+                {
+                    <a href="@searchPath">Сбросить</a>
+                }
+            </form>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(query))
+        {
+            <p class="guide-result" role="status">По запросу «@query» найдено материалов — @Model.Count</p>
+        }
+    }
+    <partial name="_Cards" model="Model"/>
+    <div class="empty" hidden="@(Model.Count > 0)">
+        <h3>@(saved ? "В закладках пока пусто" : "Статей не найдено")</h3>
+        <a asp-action="Wiki" class="link">Открыть все статьи →</a>
+    </div>
 </div>

@@ -1,23 +1,57 @@
+@using WebApplication2.Controllers
 @model List<Article>
-@{ ViewBag.Featured = Model.Count; }
-<section class="hero"><div class="wrap">
-<div class="eyebrow">Энциклопедия игры</div>
-<h1>GRAND THEFT<br>AUTO <em>VI</em></h1>
-<p>Персонажи, локации и транспорт Леониды.<br>Исследуй мир GTA VI без сюжетных спойлеров.</p>
-<div class="actions">
-<a class="btn main" href="/wiki">Открыть вики <svg><use href="#arrow"/></svg></a>
-<a class="btn glass" href="/random"><svg><use href="#shuffle"/></svg> Случайная статья</a>
-</div>
-</div></section>
+@{
+    ViewBag.Featured = Model.Count;
+    var sections = (GuideSection[])ViewBag.Sections;
+    var counts = (Dictionary<string, int>)ViewBag.SectionCounts;
+    string ArticlesLabel(int count)
+    {
+        if (count % 100 is >= 11 and <= 14) return "статей";
+        return (count % 10) switch { 1 => "статья", 2 or 3 or 4 => "статьи", _ => "статей" };
+    }
+}
+
+<section class="hero">
+    <div class="wrap">
+        <div class="eyebrow">Энциклопедия игры</div>
+        <h1>GRAND THEFT<br>AUTO <em>VI</em></h1>
+        <p>Персонажи, локации и транспорт Леониды.<br>Исследуй мир GTA VI без сюжетных спойлеров.</p>
+        <div class="actions">
+            <a class="btn main" href="/wiki">Открыть вики <svg><use href="#arrow"/></svg></a>
+            <a class="btn glass" href="/random"><svg><use href="#shuffle"/></svg> Случайная статья</a>
+        </div>
+    </div>
+</section>
 <div class="wrap shelf">
-<div class="row heading"><h2>В центре внимания</h2><a class="link" href="/wiki">Все статьи (@ViewBag.Count) <svg><use href="#arrow"/></svg></a></div>
-<partial name="_Cards" model="Model"/>
-<a class="gallery-banner" href="/gallery">
-<small>Фотогалерея</small><h2>Леонида в кадре</h2>
-<span class="btn glass">Смотреть галерею <svg><use href="#arrow"/></svg></span>
-</a>
-<div class="explore">
-<a class="feature atlas-link" href="/atlas"><small>Путеводитель</small><h2>Атлас Леониды</h2><span class="link">Выбрать локацию <svg><use href="#arrow"/></svg></span></a>
-<a class="feature store-link" href="/shop"><small>Магазин</small><h2>Сувениры</h2><span class="link">В каталог <svg><use href="#arrow"/></svg></span></a>
-</div>
+    <section class="guide-index" aria-labelledby="guide-title">
+        <div class="row heading">
+            <h2 id="guide-title">Разделы вики</h2>
+            <a class="link" asp-action="Wiki">Все статьи (@ViewBag.Count) <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="guide-tiles">
+            @foreach (var entry in sections)
+            {
+                var count = counts.GetValueOrDefault(entry.Category);
+                <a class="guide-tile guide-@entry.Key" asp-route="Guide" asp-route-section="@entry.Key">
+                    <img src="/img/@(entry.Cover).jpg" alt="">
+                    <div class="guide-caption">
+                        <div>
+                            <span>@count @ArticlesLabel(count)</span>
+                            <h3>@entry.Category</h3>
+                        </div>
+                        <svg aria-hidden="true"><use href="#arrow"/></svg>
+                    </div>
+                </a>
+            }
+        </div>
+    </section>
+    <partial name="_Cards" model="Model"/>
+    <a class="gallery-banner" href="/gallery">
+        <small>Фотогалерея</small><h2>Леонида в кадре</h2>
+        <span class="btn glass">Смотреть галерею <svg><use href="#arrow"/></svg></span>
+    </a>
+    <div class="explore">
+        <a class="feature atlas-link" href="/atlas"><small>Путеводитель</small><h2>Атлас Леониды</h2><span class="link">Выбрать локацию <svg><use href="#arrow"/></svg></span></a>
+        <a class="feature store-link" href="/shop"><small>Магазин</small><h2>Сувениры</h2><span class="link">В каталог <svg><use href="#arrow"/></svg></span></a>
+    </div>
 </div>

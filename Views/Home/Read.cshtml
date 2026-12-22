@@ -1,16 +1,39 @@
+@using WebApplication2.Controllers
 @model Article
+@{
+    var current = ViewBag.Section as GuideSection;
+    var related = (List<Article>)ViewBag.Related;
+}
 <div id="reading" aria-hidden="true"></div>
-<div class="wrap page">
-<a class="link" asp-action="Wiki" asp-route-category="@Model.Category">← @Model.Category</a>
-<div class="detail">
-<img class="cover" src="/img/@(Model.Image).jpg" alt="@Model.Title">
-<div><small>@Model.Original</small><h1>@Model.Title</h1>
-<p class="lead">@Model.Intro</p>
-@foreach(var p in Model.Body.Split('\n', StringSplitOptions.RemoveEmptyEntries)){<p>@p</p>}
-<div class="actions"><button class="btn" data-save="@Model.Id"><svg><use href="#bookmark"/></svg><span>В закладки</span></button>
-<a class="link" href="/gallery#photo-@Model.Image">Кадр из игры</a>
-<a class="link" href="https://www.rockstargames.com/VI/" target="_blank" rel="noopener">Сайт игры ↗</a></div>
-</div></div>
-<h2>Читать дальше</h2>
-<partial name="_Cards" model="@((List<Article>)ViewBag.Related)"/>
+<div class="wrap page guide-read">
+    <nav class="guide-crumbs" aria-label="Хлебные крошки">
+        <a asp-action="Wiki">Энциклопедия</a>
+        @if (current != null)
+        {
+            <a asp-route="Guide" asp-route-section="@current.Key" asp-route-topic="">@Model.Category</a>
+        }
+        <span aria-current="page">@Model.Title</span>
+    </nav>
+    <div class="detail">
+        <img class="cover" src="/img/@(Model.Image).jpg" alt="@Model.Title">
+        <div>
+            <small data-kind="@Model.Category">@Model.Original</small>
+            <h1>@Model.Title</h1>
+            <p class="lead">@Model.Intro</p>
+            @foreach (var paragraph in Model.Body.Split('\n', StringSplitOptions.RemoveEmptyEntries))
+            {
+                <p>@paragraph</p>
+            }
+            <div class="actions">
+                <button type="button" class="btn" data-save="@Model.Id"><svg><use href="#bookmark"/></svg><span>В закладки</span></button>
+                <a class="link" href="/gallery#photo-@Model.Image">Кадр из игры</a>
+                <a class="link" href="https://www.rockstargames.com/VI/" target="_blank" rel="noopener">Сайт игры ↗</a>
+            </div>
+        </div>
+    </div>
+    @if (related.Count > 0)
+    {
+        <h2>Читать дальше</h2>
+        <partial name="_Cards" model="related"/>
+    }
 </div>

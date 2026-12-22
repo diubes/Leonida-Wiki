@@ -28,8 +28,8 @@ document.querySelectorAll('[data-confirm]').forEach(form => form.addEventListene
   if (!confirm(form.dataset.confirm)) e.preventDefault();
 }));
 const product = document.querySelector('#ProductId');
-if (product) {
-  const price = document.querySelector('#UnitPrice');
+const price = document.querySelector('#UnitPrice');
+if (product && price) {
   const update = () => { if(product.selectedOptions.length) price.value = product.selectedOptions[0].dataset.price; };
   if (!Number(price.value)) update();
   product.addEventListener('change', update);

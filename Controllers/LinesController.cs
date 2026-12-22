@@ -7,10 +7,11 @@ namespace WebApplication2.Controllers;
 public class LinesController(AppDbContext db) : CrudController<OrderLine>(db, "Позиции заказов")
 {
     protected override IQueryable<OrderLine> Rows => Db.Lines.Include(l => l.Product);
-    protected override string Summary(OrderLine l) =>
-        $"Заказ №{l.OrderId} · {l.Product!.Name} × {l.Quantity} · {Basket.Money(l.Subtotal)}";
+    protected override AdminRow Summary(OrderLine l) =>
+        new(l.Id, l.Product!.Name, $"Заказ №{l.OrderId} · {l.Quantity} шт.", Basket.Money(l.Subtotal),
+            l.Product.Image, $"/manage/orders/{l.OrderId}");
 
-    protected override void PrepareForm()
+    protected override void PrepareForm(OrderLine item)
     {
         ViewBag.Orders = Db.Orders.OrderByDescending(o => o.Id).ToList();
         ViewBag.Products = Db.Products.OrderBy(p => p.Name).ToList();

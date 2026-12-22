@@ -1,11 +1,7 @@
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using WebApplication2.Data;
 
 namespace WebApplication2.Controllers;
-
-[Authorize(Roles = "Admin")]
-public abstract class AdminControllerBase : Controller { }
 
 public class ManageController(AppDbContext db) : AdminControllerBase
 {
@@ -13,13 +9,14 @@ public class ManageController(AppDbContext db) : AdminControllerBase
     public IActionResult Index()
     {
         ViewBag.Title = "Админ-панель";
-        return View(new Dictionary<string, (string Label, int Count)>
+        return View(new Dictionary<string, int>
         {
-            ["articles"] = ("Статьи", db.Articles.Count()),
-            ["products"] = ("Товары", db.Products.Count()),
-            ["members"] = ("Пользователи", db.Members.Count()),
-            ["orders"] = ("Заказы", db.Orders.Count()),
-            ["lines"] = ("Позиции заказов", db.Lines.Count())
+            ["articles"] = db.Articles.Count(),
+            ["products"] = db.Products.Count(),
+            ["productcategories"] = db.ProductCategories.Count(),
+            ["members"] = db.Members.Count(),
+            ["orders"] = db.Orders.Count(),
+            ["lines"] = db.Lines.Count()
         });
     }
 }

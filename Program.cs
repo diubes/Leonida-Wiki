@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using WebApplication2.Data;
+using WebApplication2;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using WebApplication2.Models;
@@ -11,7 +12,7 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 
 var data = Directory.CreateDirectory(builder.Configuration["LeonidaData"]
-    ?? Path.Combine(builder.Environment.ContentRootPath, "App_Data"));
+    ?? LocalLaunch.DataFolder(builder.Environment.ContentRootPath));
 builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlite(
     new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder
     { DataSource = Path.Combine(data.FullName, "leonida.db"), ForeignKeys = true }.ToString()));
@@ -40,7 +41,17 @@ builder.Services.AddSession(o =>
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
-    scope.ServiceProvider.GetRequiredService<AppDbContext>().Initialize();
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Initialize();
+    if (app.Configuration.GetValue<bool>("CheckDatabase"))
+    {
+        Console.WriteLine($"Leonida Wiki: {db.Model.GetEntityTypes().Count()} tables, " +
+            $"{db.Articles.Count()} articles, {db.Products.Count()} products, {db.ProductCategories.Count()} category links.");
+        return;
+    }
+}
+if (app.Configuration.GetValue<bool>("OpenBrowser")) LocalLaunch.OpenWhenReady(app);
 app.UseExceptionHandler("/status/500");
 app.UseStatusCodePagesWithReExecute("/status/{0}");
 app.UseStaticFiles();
@@ -49,5 +60,6 @@ app.UseSession();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapControllerRoute("Product", "shop/{id:int:min(1)}", new { controller = "Store", action = "Details" });
 app.MapControllerRoute("legacy", "Home/Index", new { controller = "Home", action = "Legacy" });
 app.Run();

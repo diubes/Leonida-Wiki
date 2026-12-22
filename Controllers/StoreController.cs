@@ -12,30 +12,44 @@ public class StoreController(AppDbContext db) : Controller
     [HttpGet("/shop")]
     public IActionResult Index(string? category, string? sort, string? q)
     {
+        q = q?.Trim();
+        if (sort is not ("asc" or "desc" or "name")) sort = null;
         ViewBag.Title = "Магазин";
         ViewBag.Category = category;
         ViewBag.Sort = sort;
         ViewBag.Query = q;
-        var query = db.Products.AsQueryable();
-        if (!string.IsNullOrEmpty(category)) query = query.Where(p => p.Category == category);
+        var counts = db.ProductCategories.GroupBy(x => x.Category)
+            .Select(g => new { Category = g.Key, Count = g.Count() }).ToDictionary(x => x.Category, x => x.Count);
+        ViewBag.Counts = Product.Categories.ToDictionary(name => name, name => counts.GetValueOrDefault(name));
+        ViewBag.TotalCount = db.Products.Count();
+        var query = db.Products.AsNoTracking().Include(p => p.Section).AsQueryable();
+        if (!string.IsNullOrEmpty(category))
+            query = query.Where(p => p.Section != null && p.Section.Category == category);
         // Сравнение кириллицы без учёта регистра не зависит от настроек SQLite.
         var list = query.AsEnumerable();
         if (!string.IsNullOrWhiteSpace(q))
             list = list.Where(p => p.Name.Contains(q.Trim(), StringComparison.OrdinalIgnoreCase));
         list = sort switch
         {
-            "asc" => list.OrderBy(p => p.Price),
-            "desc" => list.OrderByDescending(p => p.Price),
-            "name" => list.OrderBy(p => p.Name),
+            "asc" => list.OrderBy(p => p.Price).ThenBy(p => p.Id),
+            "desc" => list.OrderByDescending(p => p.Price).ThenBy(p => p.Id),
+            "name" => list.OrderBy(p => p.Name).ThenBy(p => p.Id),
             _ => list.OrderBy(p => p.Id)
         };
-        return View(list.ToList());
+        var products = list.ToList();
+        ViewBag.Products = products;
+        return View(products);
     }
 
-    [HttpGet("/shop/{id:int:min(1)}")]
-    public IActionResult Details(int id)
+    // Шаблон именованного маршрута Product находится в Program.cs.
+    [HttpGet]
+    public IActionResult Details(int id, string? category, string? sort, string? q)
     {
-        if (db.Products.Find(id) is not Product product) return NotFound();
+        if (db.Products.AsNoTracking().Include(p => p.Section).SingleOrDefault(p => p.Id == id)
+            is not Product product) return NotFound();
+        ViewBag.Category = category;
+        ViewBag.Sort = sort;
+        ViewBag.Query = q;
         ViewBag.Title = product.Name;
         return View(product);
     }

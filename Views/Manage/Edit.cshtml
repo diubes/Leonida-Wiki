@@ -5,6 +5,6 @@
 <form class="panel stack" method="post" asp-antiforgery="true">
 <div asp-validation-summary="All"></div>
 <partial name="@((string)ViewBag.Fields)" model="Model"/>
-<div class="actions"><button class="btn main">Сохранить</button><a asp-action="Index">Отмена</a></div>
+<div class="actions"><button class="btn main" disabled="@(Model is ProductCategory && ViewBag.Products.Count == 0)">Сохранить</button><a asp-action="Index">Отмена</a></div>
 </form>
 </div>

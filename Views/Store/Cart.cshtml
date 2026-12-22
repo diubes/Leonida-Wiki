@@ -1,30 +1,60 @@
 @model List<OrderLine>
-@{var total = Model.Sum(x => x.Subtotal);}
-<div class="wrap page narrow">
-<div class="eyebrow">Магазин</div><h1>Корзина</h1>
-@if(Model.Count==0){
-<div class="empty"><h3>В корзине пока пусто</h3><a class="link" href="/shop">Выбрать сувениры →</a></div>
-}else{
-@foreach(var line in Model){
-<div class="row record">
-<a href="/shop/@line.ProductId" class="actions"><img class="thumb" src="/img/@(line.Product!.Image).jpg" alt="">
-<span>@line.Product.Name<br>@Basket.Money(line.UnitPrice) × @line.Quantity</span></a>
-<form class="actions quantity" method="post" asp-action="Set" asp-route-id="@line.ProductId">
-<button class="btn" aria-label="Уменьшить" name="quantity" value="@(line.Quantity-1)">−</button>
-<strong>@line.Quantity</strong>
-<button class="btn" aria-label="Увеличить" name="quantity" value="@(line.Quantity+1)" disabled="@(line.Quantity==99)">+</button>
-<button class="btn danger" name="quantity" value="0">Удалить</button>
-</form>
-<strong>@Basket.Money(line.Subtotal)</strong>
-</div>
-}
-<div class="row checkout"><h3>Итого</h3><h3>@Basket.Money(total)</h3></div>
-<p>На следующем шаге укажи получателя и выбери пункт выдачи. Это учебный заказ без оплаты и доставки.</p>
-<div class="actions">
-@if(User.Identity!.IsAuthenticated){
-<a class="btn main" href="/checkout">Оформить заказ <svg><use href="#arrow"/></svg></a>
-}else{ <a class="btn main" href="/login?returnUrl=/checkout">Войти для оформления</a> }
-<a class="btn" href="/shop">Продолжить покупки</a>
-</div>
-}
+<div class="wrap page store-cart">
+    <nav class="store-path" aria-label="Хлебные крошки">
+        <a href="/">Главная</a>
+        <a asp-action="Index">Магазин</a>
+        <span aria-current="page">Корзина</span>
+    </nav>
+    <h1>Корзина</h1>
+    @if (Model.Count == 0)
+    {
+        <div class="empty">
+            <svg aria-hidden="true"><use href="#bag"/></svg>
+            <h3>В корзине пока пусто</h3>
+            <a class="link" asp-action="Index">Выбрать сувениры <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+    }
+    else
+    {
+        <div class="store-basket">
+            <section aria-label="Товары в корзине">
+                @foreach (var line in Model)
+                {
+                    var product = line.Product!;
+                    <article class="store-line">
+                        <a class="store-line-photo" asp-route="Product" asp-route-id="@line.ProductId" aria-label="@product.Name">
+                            <img src="/img/@(product.Image).jpg" alt="">
+                        </a>
+                        <div>
+                            <h2><a asp-route="Product" asp-route-id="@line.ProductId">@product.Name</a></h2>
+                            <span>@Basket.Money(line.UnitPrice) × @line.Quantity</span>
+                        </div>
+                        <strong>@Basket.Money(line.Subtotal)</strong>
+                        <form class="quantity" method="post" asp-action="Set" asp-route-id="@line.ProductId"
+                              aria-label="Количество — @product.Name">
+                            <button class="btn" aria-label="Уменьшить" name="quantity" value="@(line.Quantity - 1)">−</button>
+                            <b>@line.Quantity</b>
+                            <button class="btn" aria-label="Увеличить" name="quantity" value="@(line.Quantity + 1)" disabled="@(line.Quantity == 99)">+</button>
+                            <button class="danger" name="quantity" value="0">Удалить</button>
+                        </form>
+                    </article>
+                }
+                <a class="link" asp-action="Index">← Продолжить покупки</a>
+            </section>
+            <aside class="panel store-total">
+                <h2>Состав заказа</h2>
+                <div class="row"><span>Количество</span><strong>@Model.Sum(x => x.Quantity) шт.</strong></div>
+                <div class="row store-sum"><span>Итого</span><strong>@Basket.Money(Model.Sum(x => x.Subtotal))</strong></div>
+                @if (User.Identity!.IsAuthenticated)
+                {
+                    <a class="btn main full" href="/checkout">Оформить заказ <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+                }
+                else
+                {
+                    <a class="btn main full" href="/login?returnUrl=/checkout">Войти для оформления</a>
+                }
+                <p class="store-note">На следующем шаге укажи получателя и выбери пункт выдачи. Заказ учебный, без оплаты и доставки.</p>
+            </aside>
+        </div>
+    }
 </div>

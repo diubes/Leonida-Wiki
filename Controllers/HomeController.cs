@@ -1,12 +1,22 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebApplication2.Data;
 using WebApplication2.Models;
 
 namespace WebApplication2.Controllers;
 
+public record GuideSection(string Key, string Category, string Cover);
+
 public class HomeController(AppDbContext db) : Controller
 {
-    private IEnumerable<Article> Articles => db.Articles.OrderBy(a => a.Id);
+    private static readonly GuideSection[] Sections =
+    [
+        new("people", Article.Categories[0], "dre-wide"),
+        new("places", Article.Categories[1], "keys"),
+        new("vehicles", Article.Categories[2], "car-wide")
+    ];
+
+    private IQueryable<Article> Articles => db.Articles.AsNoTracking().OrderBy(a => a.Id);
 
     public IActionResult Legacy() => RedirectToAction(nameof(Index));
 
@@ -23,33 +33,69 @@ public class HomeController(AppDbContext db) : Controller
     [HttpGet("/")]
     public IActionResult Index()
     {
+        var counts = db.Articles.GroupBy(a => a.Category)
+            .Select(g => new { Category = g.Key, Count = g.Count() })
+            .ToDictionary(g => g.Category, g => g.Count);
         ViewBag.Title = "Мир GTA VI";
-        ViewBag.Count = Articles.Count();
+        ViewBag.Count = counts.Values.Sum();
+        ViewBag.Sections = Sections;
+        ViewBag.SectionCounts = counts;
         return View(Articles.Take(4).ToList());
     }
 
     [HttpGet("/wiki")]
     public IActionResult Wiki(string? q, string? category, bool saved = false)
+        => ShowList(q, category, saved);
+
+    [HttpGet("/guide/{section:alpha}/{topic:alpha?}", Name = "Guide")]
+    public IActionResult Section(string section, [FromRoute] string? topic, string? q)
     {
-        ViewBag.Title = saved ? "Закладки" : "Энциклопедия";
+        var current = Sections.FirstOrDefault(s => s.Key == section.ToLowerInvariant());
+        if (current == null) return NotFound();
+        if (topic == null) return ShowList(q, current.Category, false, current);
+
+        var key = topic.ToLowerInvariant();
+        var article = Articles.FirstOrDefault(a => a.Category == current.Category && a.Image == key);
+        return article == null ? NotFound() : ShowArticle(article);
+    }
+
+    private IActionResult ShowList(string? q, string? category, bool saved, GuideSection? current = null)
+    {
+        var query = Articles;
+        if (!string.IsNullOrEmpty(category)) query = query.Where(a => a.Category == category);
+        var list = query.ToList();
+        if (current != null)
+        {
+            // Администратор может повторить иллюстрацию. Короткий адрес ведёт к первой
+            // статье, остальные получают собственные ссылки /wiki/{id}.
+            ViewBag.TopicIds = list.DistinctBy(a => a.Image).Select(a => a.Id).ToHashSet();
+            ViewBag.Section = current;
+        }
+        ViewBag.Sections = Sections;
+        ViewBag.Title = saved ? "Закладки" : current?.Category ?? "Энциклопедия";
         ViewBag.Saved = saved;
         ViewBag.Query = q;
         ViewBag.Category = category;
-        var list = Articles;
-        if (!string.IsNullOrEmpty(category)) list = list.Where(a => a.Category == category);
         if (!string.IsNullOrWhiteSpace(q))
-            list = list.Where(a => $"{a.Title} {a.Original} {a.Intro} {a.Body}".Contains(q.Trim(), StringComparison.OrdinalIgnoreCase));
-        return View(list.ToList());
+            list = list.Where(a => $"{a.Title} {a.Original} {a.Intro} {a.Body}"
+                .Contains(q.Trim(), StringComparison.OrdinalIgnoreCase)).ToList();
+        return View("Wiki", list);
     }
 
     [HttpGet("/wiki/{id:int:min(1)}")]
     public IActionResult Read(int id)
     {
-        var item = db.Articles.Find(id);
-        if (item == null) return NotFound();
-        ViewBag.Title = item.Title;
-        ViewBag.Related = Articles.Where(a => a.Id != id).OrderByDescending(a => a.Category == item.Category).Take(4).ToList();
-        return View(item);
+        var article = db.Articles.Find(id);
+        return article == null ? NotFound() : ShowArticle(article);
+    }
+
+    private IActionResult ShowArticle(Article article)
+    {
+        ViewBag.Title = article.Title;
+        ViewBag.Section = Sections.FirstOrDefault(s => s.Category == article.Category);
+        ViewBag.Related = Articles.Where(a => a.Id != article.Id)
+            .OrderByDescending(a => a.Category == article.Category).ThenBy(a => a.Id).Take(4).ToList();
+        return View("Read", article);
     }
 
     [HttpGet("/gallery")]
@@ -58,13 +104,14 @@ public class HomeController(AppDbContext db) : Controller
         ViewBag.Title = "Галерея";
         ViewBag.Category = category;
         return View(Articles.Where(a => category == null || a.Category == category)
-            .DistinctBy(a => a.Image).ToList());
+            .AsEnumerable().DistinctBy(a => a.Image).ToList());
     }
 
     [HttpGet("/random")]
     public IActionResult Surprise()
     {
-        var item = Articles.OrderBy(_ => Random.Shared.Next()).FirstOrDefault();
-        return item == null ? Redirect("/wiki") : RedirectToAction(nameof(Read), new { item.Id });
+        var ids = Articles.Select(a => a.Id).ToList();
+        return ids.Count == 0 ? Redirect("/wiki") :
+            RedirectToAction(nameof(Read), new { id = ids[Random.Shared.Next(ids.Count)] });
     }
 }

@@ -7,6 +7,9 @@
     <AssemblyName>Leonida</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Выгрузка EF для сравнения со схемой. Сайт использует модели из Models. -->
+    <Compile Remove="SQL/Scaffold/**/*.cs" />
+    <None Include="SQL/Scaffold/**/*.cs" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
   </ItemGroup>
 </Project>

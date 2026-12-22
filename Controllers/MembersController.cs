@@ -9,8 +9,8 @@ public class MembersController(AppDbContext db, IPasswordHasher<Member> hasher)
     : CrudController<Member>(db, "Пользователи")
 {
     private bool Self(Member m) => m.Id.ToString() == User.FindFirstValue(ClaimTypes.NameIdentifier);
-    protected override string Summary(Member m) =>
-        $"{m.Name} · {m.Email} · {(m.IsAdmin ? "Администратор" : "Покупатель")}";
+    protected override AdminRow Summary(Member m) =>
+        new(m.Id, m.Name, m.Email, m.IsAdmin ? "Администратор" : "Покупатель");
 
     protected override string? ValidateItem(Member m, bool creating)
     {

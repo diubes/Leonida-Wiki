@@ -8,11 +8,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Article> Articles => Set<Article>();
     public DbSet<Member> Members => Set<Member>();
     public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductCategory> ProductCategories => Set<ProductCategory>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderLine> Lines => Set<OrderLine>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<Product>().HasOne(p => p.Section).WithOne(s => s.Product)
+            .HasForeignKey<ProductCategory>(s => s.ProductId).OnDelete(DeleteBehavior.Cascade);
         model.Entity<Member>().HasIndex(m => m.Email).IsUnique();
         model.Entity<Order>().HasOne(o => o.Member).WithMany().OnDelete(DeleteBehavior.Restrict);
         model.Entity<OrderLine>().HasOne(l => l.Product).WithMany().OnDelete(DeleteBehavior.Restrict);
@@ -32,6 +35,22 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             var columns = Database.SqlQueryRaw<string>("SELECT name AS Value FROM pragma_table_info('Orders')").ToList();
             if (!columns.Contains("Pickup"))
                 Database.ExecuteSqlRaw("ALTER TABLE Orders ADD COLUMN Pickup TEXT NOT NULL DEFAULT 'Вайс-Сити'");
+            // Переход с предыдущей версии: переносим категории без смены ID товаров.
+            var productColumns = Database.SqlQueryRaw<string>("SELECT name AS Value FROM pragma_table_info('Products')").ToList();
+            if (productColumns.Contains("Category"))
+            {
+                Database.ExecuteSqlRaw("""
+                    CREATE TABLE "ProductCategories" (
+                        "Id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                        "ProductId" INTEGER NOT NULL REFERENCES "Products"("Id") ON DELETE CASCADE,
+                        "Category" TEXT NOT NULL
+                    );
+                    CREATE UNIQUE INDEX "IX_ProductCategories_ProductId" ON "ProductCategories" ("ProductId");
+                    INSERT INTO "ProductCategories" ("ProductId", "Category")
+                        SELECT "Id", "Category" FROM "Products" WHERE "Category" <> '';
+                    ALTER TABLE "Products" DROP COLUMN "Category";
+                    """);
+            }
             upgrade.Commit();
             return;
         }
