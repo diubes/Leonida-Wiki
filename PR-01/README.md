@@ -2,7 +2,7 @@
 
 В Index контроллер выбирает четыре статьи и передаёт их общее число. ViewBag.Title читает общий шаблон, а ViewBag.Featured получает шаблон карточек.
 
-[Отчёт Word](PR-01.docx?raw=true) · [Все исходники](Source) · [Скачать работу](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/PR-01.zip)
+[Отчёт Word](PR-01.docx?raw=true) · [Все исходники](Source) · [Скачать работу](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.1/PR-01.zip)
 
 ## Основные файлы
 
@@ -15,6 +15,6 @@
 
 В папке Source откройте WebApplication2.slnx в Visual Studio с поддержкой .NET 10 или выполните `dotnet run`. При первом восстановлении пакетов нужен интернет.
 
-Для запуска без установки программ [скачайте полный комплект](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.0/Leonida-01-06.zip). Распакуйте его и откройте PR-01/Start-Leonida.cmd. Общая среда запуска находится в PR-06/Runtime.
+Для запуска без установки программ [скачайте полный комплект](https://github.com/diubes/Leonida-Wiki/releases/download/v1.3.1/Leonida-01-06.zip). Распакуйте его и откройте PR-01/Start-Leonida.cmd. Общая среда запуска находится в PR-06/Runtime.
 
 [Все шесть работ](../README.md)

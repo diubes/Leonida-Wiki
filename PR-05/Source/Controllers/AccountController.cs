@@ -24,12 +24,13 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
     private IActionResult Form(AccountForm input, bool registration)
     {
         ViewBag.Register = registration;
+        ViewBag.ShowMasterPassword = registration && OwnerAccess.Available(HttpContext, db);
         ViewBag.Title = registration ? "Регистрация" : "Вход";
         return View("Form", input);
     }
 
-    [HttpPost("/register")]
-    public async Task<IActionResult> Register(AccountForm input)
+    [HttpPost("/register"), EnableRateLimiting("registration")]
+    public async Task<IActionResult> Register(AccountForm input, [FromForm] string? masterPassword)
     {
         if (string.IsNullOrWhiteSpace(input.Name)) ModelState.AddModelError("Name", "Укажите имя.");
         if (!ModelState.IsValid) return Form(input, true);
@@ -40,12 +41,24 @@ public class AccountController(AppDbContext db, IPasswordHasher<Member> hasher) 
             ModelState.AddModelError("Email", "Эта почта уже зарегистрирована.");
             return Form(input, true);
         }
+        // Проверка и запись выполняются в одной транзакции.
+        bool requestAdmin = !string.IsNullOrWhiteSpace(masterPassword);
+        if (requestAdmin && (!OwnerAccess.Available(HttpContext, db) || !OwnerAccess.Matches(masterPassword)))
+        {
+            ModelState.AddModelError("", "Мастер-пароль неверен или владелец уже назначен. Аккаунт не создан.");
+            return Form(input, true);
+        }
         var user = new Member
         {
             Name = input.Name!.Trim(), Email = email
         };
         user.PasswordHash = hasher.HashPassword(user, input.Password);
         db.Members.Add(user);
+        if (requestAdmin)
+        {
+            db.Entry(user).Property(x => x.IsAdmin).CurrentValue = true;
+            input.ReturnUrl = "/manage";
+        }
         db.SaveChanges();
         transaction.Commit();
         return await Enter(user, input);
